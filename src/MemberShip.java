@@ -16,6 +16,7 @@ public class MemberShip {
 
     //Opretter et aktivt medlemskab
     public MemberShip(SwimmerType swimmerType) {
+        this.seasonYear = LocalDate.now().getYear();
         setActive(swimmerType);
     }
 

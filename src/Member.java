@@ -91,6 +91,19 @@ public class Member {
         return null;
     }
 
+    public void addMemberShip(MemberShip memberShip) {
+        if (memberShip == null) {
+            throw new IllegalArgumentException();
+        }
+
+        for (MemberShip existing : memberShips) {
+            if (existing.getSeasonYear() == memberShip.getSeasonYear()) {
+                throw new IllegalArgumentException();
+            }
+        }
+        memberShips.add(memberShip);
+    }
+
     public boolean isJunior() {return membership.isJunior(this.birthday);}
     public int getAge() {return membership.calculateAge(this.birthday);}
 

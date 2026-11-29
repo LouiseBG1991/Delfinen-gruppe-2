@@ -347,24 +347,38 @@ public class UI {
         return memberShip;
     }
 
-    private void printMemberShipHistory(Member member) {
-        if (member == null) {
+    private void printMemberShipHistory(int memberId) {
+        List<MemberShip> history = club.getMemberShipHistory(memberId);
+
+        if (history == null) {
             IO.println("Medlemmet blev ikke fundet.");
             return;
         }
 
-        if (member.getMemberShips().isEmpty()) {
+        if (history.isEmpty()) {
             IO.println("Ingen medlemskabshistorik registreret.");
             return;
         }
 
-        for (MemberShip ms : member.getMemberShips()) {
+        for (MemberShip ms : history) {
             String statusText = switch (ms.getStatus()) {
                 case ACTIVE -> "Aktiv";
                 case PASSIVE -> "Passiv";
                 default -> "Ukendt";
             };
             IO.println("Medlemmet var " + statusText + " i " + ms.getSeasonYear());
+        }
+    }
+
+    private void addMemberShipToMember() {
+        int memberId = readInt("Indtast medlemsnummer: ");
+        MemberShip memberShip = chooseMemberShip();
+
+        try {
+            club.addMembership(memberId, memberShip);
+            IO.println("Medlemskab tilføjet.");
+        } catch (IllegalArgumentException e) {
+            IO.println("Medlemmet har allerede et medlemskab for denne sæsson.");
         }
     }
 
