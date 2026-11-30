@@ -204,35 +204,58 @@ public class UI {
         }
     }
 
+    public String readString(String message) {
+        String input = "";
+        while (input.isEmpty()) {
+            input = IO.readln(message).trim();
+
+            if (input.isEmpty()) {
+                IO.println("Feltet må ikke være tomt. Prøv igen");
+
+            }
+        }
+
+        return input;
+
+    }
+
     public void registerMember() {
         IO.println();
         IO.println("--------Registrer nyt medlem---------");
         IO.println();
 
-       int memberId = -1;
+        int memberId = -1;
 
         while (memberId == -1) {
             try {
-                int memberIdAsk = Integer.parseInt(IO.readln("Indtast medlemsnummer: ").trim());
+                int memberIdAsk = readInt("Indtast medlemsnummer: ");
 
                 club.doesMemberIdAlreadyExist(memberIdAsk);
                 memberId = memberIdAsk;
 
-                } catch (NumberFormatException e) {
-                    IO.println("Indtast et gyldigt tal.");
-                } catch (IllegalArgumentException e) {
-                    IO.println("Medlemsnummeret findes allerede. Prøv igen");
+            } catch (IllegalArgumentException e) {
+                IO.println("Medlemsnummeret findes allerede. Prøv igen");
             }
         }
 
-        String name = IO.readln("Indtast navn: ").trim(); // må ikke være tomt
-        String address = IO.readln("Indtast adresse: ").trim(); // må ikke være tomt
-        String phoneNumber = IO.readln("Indtast telefonnummer: ").trim(); //må ikke være bogstaver
+        String name = readString("Indtast navn: ");
+        String address = readString("Indtast adresse: ");
+
+        String phoneNumber = "";
+        while (phoneNumber.isEmpty()) {
+
+            String phoneNumberAsk = IO.readln("Indtast telefonnummer: ").trim();
+            if (phoneNumberAsk.matches("^\\d{8}$")) {
+                phoneNumber = phoneNumberAsk;
+            } else {
+                IO.println("Ugyldigt telefonnummer. Prøv igen med otte cifre");
+            }
+        }
 
         String email = "";
         while(email.isEmpty()) {
 
-            String emailAsk = IO.readln("Indtast email: ").trim(); // skal være et gyldigt format, f.eks. indeholde @
+            String emailAsk = IO.readln("Indtast email: ").trim();
             if (emailAsk.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$")) {
                 email = emailAsk;
             } else {
@@ -240,15 +263,7 @@ public class UI {
             }
 
         }
-        LocalDate birthday = null;
-
-        while (birthday == null) {
-        try {
-            birthday = LocalDate.parse(IO.readln("Indtast fødselsdato (yyyy-mm-dd): ").trim());
-        } catch (DateTimeParseException e) {
-            IO.println("Ugyldig dato. Brug formatet yyyy-mm-dd");
-        }
-        }
+        LocalDate birthday = readDate("Indtast fødselsdato (yyyy-mm-dd): ");
 
         MemberShip memberShip = chooseMemberShip();
 
@@ -266,13 +281,21 @@ public class UI {
         IO.println("---------Rediger medlem---------");
         IO.println();
 
-        int chosenMember = readInt("Indtast medlemsnummer på det medlem, hvis oplysninger du vil redigere: ");
-        Member member = club.findMemberByMemberId(chosenMember);
+        Member member = null;
+        while (member == null) {
+            int chosenMember = readInt("Indtast medlemsnummer på det medlem, hvis oplysninger du vil redigere: ");
+            member = club.findMemberByMemberId(chosenMember);
 
-        if (member == null) {
-            IO.println("Medlemmet findes ikke.");
-            return;
+            if (member == null) {
+                IO.println("Medlemmet findes ikke. Prøv igen.");
+            }
         }
+
+        IO.println();
+        IO.println("Valgte medlem: ");
+        IO.println(member);
+        IO.println();
+
 
         boolean editIsRunning = true;
         while (editIsRunning) {
@@ -281,16 +304,18 @@ public class UI {
             IO.println("2. Ændre email");
             IO.println("3. Ændre adresse");
             IO.println("4. Ændre telefonnummer");
+            IO.println("5. Ændre medlemskab");
             IO.println("0. Gå tilbage");
 
-            int editWhat = readInt("Hvad vil du gerne ændre? ");
+            int editWhat = readInt("\nHvad vil du gerne ændre? ");
             boolean changed = true;
 
             switch (editWhat) {
-                case 1 -> member.setName(IO.readln("Indtast nyt navn: ").trim());
+                case 1 -> member.setName(readString("Indtast nyt navn: ").trim());
                 case 2 -> member.setEmail(IO.readln("Indtast ny email: ").trim());
-                case 3 -> member.setAddress(IO.readln("Indtast ny adresse: ").trim());
+                case 3 -> member.setAddress(readString("Indtast ny adresse: ").trim());
                 case 4 -> member.setPhoneNumber(IO.readln("Indtast nyt telefonnummer: ").trim());
+                case 5 -> member.setMembership(chooseMemberShip());
                 case 0 -> {
                     editIsRunning = false;
                     changed = false;
@@ -302,7 +327,13 @@ public class UI {
             }
 
             if (changed) {
-                IO.println("\nMedlemmet er opdateret\n" + member);
+                IO.println("\nMedlemmet er opdateret.\n" + member);
+
+                String moreChanges = readString("Ønsker du at ændre andre oplysninger? (ja/nej): ").trim();
+
+                if (moreChanges.equals("nej")) {
+                    editIsRunning = false;
+                }
             }
         }
     }
