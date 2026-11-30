@@ -77,4 +77,9 @@ class AdministrationTest {
 
         assertFalse(administration.registerPayment(9999));
     }
+
+    @Test
+    void testExpectedAnnualRevenueWithNoMembers() {
+        assertEquals(0.0, administration.expectedAnnualRevenue());
+    }
 }
