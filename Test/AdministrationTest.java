@@ -54,4 +54,27 @@ class AdministrationTest {
 
         assertTrue(administration.showMembersWithOutstandingPayment().contains(member2));
     }
+
+    @Test
+    void testRegisterPayment() {
+        administration.addMemberFee(fee1);
+
+        assertTrue(administration.registerPayment(1));
+        assertEquals(PaymentResult.PAID, fee1.getPaymentResult());
+    }
+
+    @Test
+    void testRegisterPaymentAlreadyPaid() {
+        administration.addMemberFee(fee1);
+        fee1.memberHasPaid();
+
+        assertFalse(administration.registerPayment(1));
+    }
+
+    @Test
+    void testRegisterPaymentMemberNotFound() {
+        administration.addMemberFee(fee1);
+
+        assertFalse(administration.registerPayment(9999));
+    }
 }
