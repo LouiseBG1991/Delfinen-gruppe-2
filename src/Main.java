@@ -4,7 +4,7 @@ void main(String[] args) {
     CsvMapper csvMapper = new CsvMapper(club);
     ClubSaver clubSaver = new ClubSaver(csvMapper);
     ClubLoader clubLoader = new ClubLoader(csvMapper);
-    String clubPath = args[0];
+//    String clubPath = args[0];
 
     List<Member> members = new ArrayList<>();
     List<TrainingResult> trainingResults = new ArrayList<>();

@@ -61,6 +61,10 @@ public class Member {
         return membership;
     }
 
+    public void setMembership(MemberShip membership) {
+        this.membership = membership;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
