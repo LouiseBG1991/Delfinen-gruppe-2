@@ -34,10 +34,10 @@ public class TrainerAdministration {
         List<TrainingResult> bestResults = new ArrayList<>();
 
         List<Discipline> disciplines = List.of(
-                Discipline.CRAWL,
-                Discipline.BACKSTROKE,
-                Discipline.BREASTSTROKE,
-                Discipline.BUTTERFLY
+                Discipline.Crawl,
+                Discipline.Rygcrawl,
+                Discipline.Brystsvømning,
+                Discipline.Butterfly
         );
 
         for (Discipline discipline : disciplines) {
@@ -58,6 +58,14 @@ public class TrainerAdministration {
         }
 
         return bestResults;
+    }
+
+    public List<TrainingResult> getBestJuniorResultInEachDiscipline() {
+        return getBestResultInEachDiscipline(team.getJuniors());
+    }
+
+    public List<TrainingResult> getBestSeniorResultInEachDiscipline() {
+        return getBestResultInEachDiscipline(team.getSeniors());
     }
 
 

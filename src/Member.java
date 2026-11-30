@@ -12,6 +12,7 @@ public class Member {
     private LocalDate birthday;
     private MemberShip membership;
     private List<Discipline> disciplines = new ArrayList<>();
+    private List<MemberShip> memberShips = new ArrayList<>(); // Liste til flere sæsoner
 
     public Member(int memberId, String name, String address, String phoneNumber, String email, LocalDate birthday, MemberShip memberShip) {
         this.memberId = memberId;
@@ -61,6 +62,10 @@ public class Member {
         return membership;
     }
 
+    public void setMembership(MemberShip membership) {
+        this.membership = membership;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -75,6 +80,32 @@ public class Member {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public List<MemberShip> getMemberShips() {
+        return memberShips;
+    }
+
+    public MemberShip getCurrentMemberShip() {
+        for (MemberShip m : memberShips) {
+            if (m.getSeasonYear() == LocalDate.now().getYear()) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    public void addMemberShip(MemberShip memberShip) {
+        if (memberShip == null) {
+            throw new IllegalArgumentException();
+        }
+
+        for (MemberShip existing : memberShips) {
+            if (existing.getSeasonYear() == memberShip.getSeasonYear()) {
+                throw new IllegalArgumentException();
+            }
+        }
+        memberShips.add(memberShip);
     }
 
     public boolean isJunior() {return membership.isJunior(this.birthday);}

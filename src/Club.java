@@ -61,6 +61,39 @@ public class Club {
         return membersInTotal;
     }
 
+    //membersInTotal metode: Overvej at bruge members.size(); i stedet for til at returnerer antallet af elementer i listen
+
+
+
+    //Henter historikken
+    public List<MemberShip> getMemberShipHistory(int memberId) {
+        Member member = findMemberByMemberId(memberId);
+        if (member != null) {
+            return member.getMemberShips();
+        }
+        return  new ArrayList<>();
+    }
+
+    //Henter aktuelle medlemskab
+    public MemberShip getCurrentMemberShip(int memberId) {
+        Member member = findMemberByMemberId(memberId);
+
+        if (member != null) {
+            return member.getCurrentMemberShip();
+        }
+        return null;
+    }
+
+    //Tilføjer nyt medlemskab
+    public void addMembership(int memberId, MemberShip memberShip) {
+        Member member = findMemberByMemberId(memberId);
+
+        if (member == null) {
+            throw new IllegalArgumentException();
+        }
+        member.addMemberShip(memberShip);
+    }
+
     // fields
     private List<TrainingResult> trainingResults = new ArrayList<>();
     private List<CompetitionResult> competitionResults = new ArrayList<>();
