@@ -81,7 +81,7 @@ public class ClubTest {
     void getMembershipHistoryTest() {
         //Arrange
         club.addMember(member);
-        club.addMember(member);
+        club.addMember(member1);
 
         // Act
         List<MemberShip> history = club.getMemberShipHistory(111);

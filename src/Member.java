@@ -34,6 +34,10 @@ public class Member {
 
     }
 
+    public List<Discipline> getDisciplines(){
+        return disciplines;
+    }
+
     public int getMemberId() {
         return memberId;
     }
