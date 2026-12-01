@@ -6,25 +6,22 @@ void main(String[] args) {
     ClubLoader clubLoader = new ClubLoader(csvMapper);
 //    String clubPath = args[0];
 
-    List<Member> members = new ArrayList<>();
-    List<TrainingResult> trainingResults = new ArrayList<>();
-    List<CompetitionResult> competitionResults = new ArrayList<>();
+
+
 
 
     try {
-        members = clubLoader.loadMembers("members.csv");
-        for (Member member : members) {
+        List<Member> loadMembers = clubLoader.loadMembers("members.csv");
+        for (Member member : loadMembers) {
             club.addMember(member);
         }
-        members.sort(null);
     } catch (IOException e) {
         IO.println("Kunne ikke finde members.csv");
     }
 
     try {
-        trainingResults = clubLoader.loadTrainingResults("trainingresults.csv");
-        trainingResults.sort(null);
-        for (TrainingResult trainingResult : trainingResults) {
+        List<TrainingResult> loadTrainingResults = clubLoader.loadTrainingResults("trainingresults.csv");
+        for (TrainingResult trainingResult : loadTrainingResults) {
             club.addTrainingResult(trainingResult);
         }
     } catch (IOException e) {
@@ -32,9 +29,8 @@ void main(String[] args) {
     }
 
     try {
-        competitionResults = clubLoader.loadCompetitionResults("competitionresults.csv");
-        competitionResults.sort(null);
-        for (CompetitionResult competitionResult : competitionResults) {
+        List<CompetitionResult> loadCompetitionResults = clubLoader.loadCompetitionResults("competitionresults.csv");
+        for (CompetitionResult competitionResult : loadCompetitionResults) {
             club.addCompetitionResult(competitionResult);
         }
     } catch (IOException e) {
