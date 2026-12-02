@@ -27,13 +27,6 @@ public class Member {
 
     //Getters og setters
 
-    public void addDiscipline(Discipline discipline) {
-        if(!disciplines.contains(discipline)) {
-            disciplines.add(discipline);
-        }
-
-    }
-
     public List<Discipline> getDisciplines(){
         return disciplines;
     }
@@ -110,6 +103,12 @@ public class Member {
             }
         }
         memberShips.add(memberShip);
+    }
+
+    public void addDiscipline(Discipline discipline) {
+        if(!disciplines.contains(discipline)) {
+            disciplines.add(discipline);
+        }
     }
 
     public boolean isJunior() {return membership.isJunior(this.birthday);}

@@ -1,8 +1,10 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class TrainerAdministration {
 
+    private Club club;
     private Team team;
     private List<TrainingResult> trainingResults;
     private List<CompetitionResult> competitionResults;
@@ -30,6 +32,17 @@ public class TrainerAdministration {
         return competitionResults;
     }
 
+
+
+    public List<TrainingResult> getBestJuniorResultInEachDiscipline() {
+        return getBestResultInEachDiscipline(team.getJuniors());
+    }
+
+    public List<TrainingResult> getBestSeniorResultInEachDiscipline() {
+        return getBestResultInEachDiscipline(team.getSeniors());
+    }
+
+
     public List<TrainingResult> getBestResultInEachDiscipline(List<Member> competitionSwimmers) {
         List<TrainingResult> bestResults = new ArrayList<>();
 
@@ -56,35 +69,68 @@ public class TrainerAdministration {
 
             }
         }
-
         return bestResults;
     }
 
-    public List<TrainingResult> getBestJuniorResultInEachDiscipline() {
-        return getBestResultInEachDiscipline(team.getJuniors());
+    public List<CompetitionResult> getBestCompetitionResultInEachDiscipline(List<Member> competitionSwimmers) {
+        List<CompetitionResult> bestResults = new ArrayList<>();
+
+        List<Discipline> disciplines = List.of(
+                Discipline.Crawl,
+                Discipline.Rygcrawl,
+                Discipline.Brystsvømning,
+                Discipline.Butterfly
+        );
+
+        for (Discipline discipline : disciplines) {
+
+            CompetitionResult bestResult = null;
+
+            for (CompetitionResult result : competitionResults) {
+                if (competitionSwimmers.contains(result.getMember()) && result.getDiscipline() == discipline) {
+                    if (bestResult == null || result.getFinishTime() < bestResult.getFinishTime()) {
+                        bestResult = result;
+                    }
+                }
+            }
+            if (bestResult != null) {
+                bestResults.add(bestResult);
+            }
+        }
+        return bestResults;
     }
 
-    public List<TrainingResult> getBestSeniorResultInEachDiscipline() {
-        return getBestResultInEachDiscipline(team.getSeniors());
+    public List<TrainingResult> getTop5(Discipline discipline) {
+        return trainingResults.stream()
+                .filter(r -> r.getDiscipline() == discipline)
+                .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
+                .limit(5)
+                .toList();
     }
 
+    public List<CompetitionResult> getTop5CompetitionForMember(int memberId) {
+        var foundMember = club.findMemberByMemberId(memberId);
+        if (memberId != 0) {
+            return competitionResults.stream()
+                    .filter(i -> i.getMember() == foundMember)
+                    .sorted(Comparator.comparingDouble(CompetitionResult::getFinishTime))
+                    .limit(5)
+                    .toList();
 
-//    public List<TrainingResult> getTop5InEachDiscipline() {
-//        //færdiggør
-//        //    public List<CompetitionSwimmer> getTop5(Discipline discipline) {
-////        List<CompetitionSwimmer> qualified = new ArrayList<>();
-////
-////        for (CompetitionSwimmer swimmer : swimmers) {
-////            if (swimmer.getBestResult(discipline) != null) {
-////                qualified.add(swimmer);
-////            }
-////        }
-////        // Sorterer fra hurtigste (laveste finishTime) til langsomste
-////        qualified.sort(Comparator.comparing(swimmer -> swimmer.getBestResult(discipline).getFinishTime()));
-////
-////        return qualified.subList(0, Math.min(5, qualified.size()));
-////    }
-//    }
+        }
+        return new ArrayList<>();
+    }
 
+    public List<TrainingResult> getTop5TrainingResultForMember(int memberId) {
+        var foundMember = club.findMemberByMemberId(memberId);
+        if (memberId != 0) {
+            return trainingResults.stream()
+                    .filter(i -> i.getMember() == foundMember)
+                    .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
+                    .limit(5)
+                    .toList();
+        }
+        return new ArrayList<>();
+    }
 
 }
