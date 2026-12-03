@@ -31,6 +31,9 @@ public class TrainerAdministration {
     public List<CompetitionResult> getCompetitionResults() {
         return competitionResults;
     }
+    public List getSeniorTeam(){
+        return team.getSeniors();
+    }
 
 
 

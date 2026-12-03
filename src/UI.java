@@ -105,7 +105,7 @@ public class UI {
         while (memberIsRunning) {
             IO.println();
             IO.println("1. Top 5 i disciplin");
-            IO.println("2. Træningsresultater");
+            IO.println("2. Top 5 i Træningsresultater");
             IO.println("0. Tilbage");
 
             int memberChoice = readInt("Vælg en mulighed: ");
@@ -120,7 +120,7 @@ public class UI {
         }
     }
 
-    public void showTrainingResultsForMember(){
+    public void showTrainingResultsForMember() {
         var temp = club.getTop5TrainingResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
         IO.println("-------------------TOP 5 BEDSTE TRÆNINGSRESULTATER----------------");
         for (int i = 0; i < temp.size(); i++) {
@@ -135,6 +135,7 @@ public class UI {
             IO.println(temp.get(i));
         }
     }
+
     public void createSwimResult() {
         IO.println();
         IO.println("---------Tilføj svømmeresultat---------");
@@ -147,8 +148,21 @@ public class UI {
             IO.println("Medlemmet findes ikke.");
             return;
         }
-
-        Discipline discipline = chooseDiscipline();
+        if (member.isJunior() || !member.isJunior()) {
+            List juniorTeam = club.getJuniorTeam();
+            for (int i = 0; i < juniorTeam.size(); i++) {
+                if (juniorTeam.get(i) == member) {
+                    return;
+                }
+            }
+            List seniorTeam = club.getSeniorTeam();
+            for (int i = 0; i < seniorTeam.size(); i++) {
+                if (seniorTeam.get(i) == member){
+                    return;
+                }
+            }
+        }
+            Discipline discipline = chooseDiscipline();
         double time = readDouble("Tid i sekunder: ");
         LocalDate date = readDate("Dato (yyyy-mm-dd): ");
 
@@ -161,7 +175,7 @@ public class UI {
             String eventName = IO.readln("Navn på stævne: ").trim();
             int placement = readInt("Placering: ");
             String location = IO.readln("Sted: ");
-            CompetitionResult result = new CompetitionResult(member, discipline, time, date, eventName, placement,location);
+            CompetitionResult result = new CompetitionResult(member, discipline, time, date, eventName, placement, location);
             club.addCompetitionResult(result);
         }
 
@@ -290,7 +304,7 @@ public class UI {
         }
 
         String email = "";
-        while(email.isEmpty()) {
+        while (email.isEmpty()) {
 
             String emailAsk = IO.readln("Indtast email: ").trim();
             if (emailAsk.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$")) {
@@ -534,6 +548,7 @@ public class UI {
             IO.println("Betalingen kunne ikke registreres.");
         }
     }
+
     private Discipline chooseDiscipline() {
         Discipline[] disciplines = Discipline.values();
 

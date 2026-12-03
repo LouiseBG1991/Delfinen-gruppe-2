@@ -64,14 +64,13 @@ public class Club {
     //membersInTotal metode: Overvej at bruge members.size(); i stedet for til at returnerer antallet af elementer i listen
 
 
-
     //Henter historikken
     public List<MemberShip> getMemberShipHistory(int memberId) {
         Member member = findMemberByMemberId(memberId);
         if (member != null) {
             return member.getMemberShips();
         }
-        return  new ArrayList<>();
+        return new ArrayList<>();
     }
 
     //Henter aktuelle medlemskab
@@ -136,4 +135,14 @@ public class Club {
     public List<CompetitionResult> getTop5CompetitionResultForMember(int memberId){
         return trainerAdministration.getTop5CompetitionForMember(memberId);
     }
+
+    public List getJuniorTeam() {
+        return trainerAdministration.getJuniorTeam();
+    }
+
+    public List getSeniorTeam() {
+        return trainerAdministration.getSeniorTeam();
+    }
+
+
 }
