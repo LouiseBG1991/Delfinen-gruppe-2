@@ -25,7 +25,6 @@ public class Team {
        if(!member.getMembership().isActive() || member.getMembership().getSwimmerType() != SwimmerType.COMPETITIVE) {
            return;
        }
-
        if(member.isJunior()) {
            juniors.add(member);
        } else {

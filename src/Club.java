@@ -113,25 +113,27 @@ public class Club {
         return competitionResults;
     }
 
+    // Top 5 for en specifik disciplin
     public List<TrainingResult> getTop5(Discipline discipline) {
-        return trainingResults.stream().filter(r -> r.getDiscipline() == discipline).sorted(Comparator.comparingDouble(TrainingResult::getFinishTime)).limit(5).toList();
+        return trainerAdministration.getTop5(discipline);
     }
 
-    public List<CompetitionResult> getTop5CompetetionsForMember(int memberId) {
-        var foundMember = findMemberByMemberId(memberId);
-        if (memberId != 0) {
-            return competitionResults.stream().filter(i -> i.getMember() == foundMember).sorted(Comparator.comparingDouble(CompetitionResult::getFinishTime)).limit(5).toList();
-
-        }
-        return null;
+    // Bedste tid i hver disciplin for junior og senior
+    public List<TrainingResult> getBestJuniorResultInEachDiscipline(){
+        return trainerAdministration.getBestJuniorResultInEachDiscipline();
     }
 
-    public List<TrainingResult> getTop5TrainingResultForMember(int memberId) {
-        var foundMember = findMemberByMemberId(memberId);
-        if (memberId != 0) {
-            return trainingResults.stream().filter(i -> i.getMember() == foundMember).sorted(Comparator.comparingDouble(TrainingResult::getFinishTime)).limit(5).toList();
-        }
-        return null;
+    public List<TrainingResult> getBestSeniorResultInEachDiscipline(){
+        return trainerAdministration.getBestSeniorResultInEachDiscipline();
+    }
+
+    // Personlig top 5 for et specifikt medlem
+    public List<TrainingResult> getTop5TrainingResultForMember(int memberId){
+        return trainerAdministration.getTop5TrainingResultForMember(memberId);
+    }
+
+    public List<CompetitionResult> getTop5CompetitionResultForMember(int memberId){
+        return trainerAdministration.getTop5CompetitionForMember(memberId);
     }
 
     public List getJuniorTeam() {
