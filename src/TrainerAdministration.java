@@ -31,6 +31,10 @@ public class TrainerAdministration {
         return competitionResults;
     }
 
+    public List getJuniorTeam(){
+        return team.getJuniors();
+    }
+
 
 
 // Skal lige kigges igennem

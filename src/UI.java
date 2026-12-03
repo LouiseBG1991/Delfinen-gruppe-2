@@ -148,7 +148,7 @@ public class UI {
             IO.println("Medlemmet findes ikke.");
             return;
         }
-        if (member.isJunior() || !member.isJunior()) {
+        if (member.isJunior() || !member.isSenior()) {
             List juniorTeam = club.getJuniorTeam();
             for (int i = 0; i < juniorTeam.size(); i++) {
                 if (juniorTeam.get(i) == member) {
