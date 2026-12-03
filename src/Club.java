@@ -64,14 +64,13 @@ public class Club {
     //membersInTotal metode: Overvej at bruge members.size(); i stedet for til at returnerer antallet af elementer i listen
 
 
-
     //Henter historikken
     public List<MemberShip> getMemberShipHistory(int memberId) {
         Member member = findMemberByMemberId(memberId);
         if (member != null) {
             return member.getMemberShips();
         }
-        return  new ArrayList<>();
+        return new ArrayList<>();
     }
 
     //Henter aktuelle medlemskab
@@ -115,21 +114,13 @@ public class Club {
     }
 
     public List<TrainingResult> getTop5(Discipline discipline) {
-        return trainingResults.stream()
-                .filter(r -> r.getDiscipline() == discipline)
-                .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
-                .limit(5)
-                .toList();
+        return trainingResults.stream().filter(r -> r.getDiscipline() == discipline).sorted(Comparator.comparingDouble(TrainingResult::getFinishTime)).limit(5).toList();
     }
 
     public List<CompetitionResult> getTop5CompetetionsForMember(int memberId) {
         var foundMember = findMemberByMemberId(memberId);
         if (memberId != 0) {
-            return competitionResults.stream()
-                    .filter(i -> i.getMember() == foundMember)
-                    .sorted(Comparator.comparingDouble(CompetitionResult::getFinishTime))
-                    .limit(5)
-                    .toList();
+            return competitionResults.stream().filter(i -> i.getMember() == foundMember).sorted(Comparator.comparingDouble(CompetitionResult::getFinishTime)).limit(5).toList();
 
         }
         return null;
@@ -138,12 +129,18 @@ public class Club {
     public List<TrainingResult> getTop5TrainingResultForMember(int memberId) {
         var foundMember = findMemberByMemberId(memberId);
         if (memberId != 0) {
-            return trainingResults.stream()
-                    .filter(i -> i.getMember() == foundMember)
-                    .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
-                    .limit(5)
-                    .toList();
+            return trainingResults.stream().filter(i -> i.getMember() == foundMember).sorted(Comparator.comparingDouble(TrainingResult::getFinishTime)).limit(5).toList();
         }
         return null;
     }
+
+    public List getJuniorTeam() {
+        return trainerAdministration.getJuniorTeam();
+    }
+
+    public List getSeniorTeam() {
+        return trainerAdministration.getSeniorTeam();
+    }
+
+
 }

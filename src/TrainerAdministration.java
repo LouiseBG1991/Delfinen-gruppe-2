@@ -29,7 +29,13 @@ public class TrainerAdministration {
     public List<CompetitionResult> getCompetitionResults() {
         return competitionResults;
     }
+    public List getSeniorTeam(){
+        return team.getSeniors();
+    }
 
+    public List getJuniorTeam(){
+        return team.getJuniors();
+    }
     public List<TrainingResult> getBestResultInEachDiscipline(List<Member> competitionSwimmers) {
         List<TrainingResult> bestResults = new ArrayList<>();
 
