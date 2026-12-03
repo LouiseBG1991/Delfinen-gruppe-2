@@ -35,6 +35,10 @@ public class TrainerAdministration {
         return team.getSeniors();
     }
 
+    public List getJuniorTeam(){
+        return team.getJuniors();
+    }
+
 
 
     public List<TrainingResult> getBestJuniorResultInEachDiscipline() {

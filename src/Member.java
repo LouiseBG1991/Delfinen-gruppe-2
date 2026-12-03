@@ -112,6 +112,8 @@ public class Member {
     }
 
     public boolean isJunior() {return membership.isJunior(this.birthday);}
+    public boolean isSenior() {return membership.isSenior(this.birthday);}
+
     public int getAge() {return membership.calculateAge(this.birthday);}
 
 

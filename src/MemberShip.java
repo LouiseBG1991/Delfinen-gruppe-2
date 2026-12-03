@@ -80,7 +80,7 @@ public class MemberShip {
         return calculateAge(birthday) < 18;
     }
     public boolean isSenior(LocalDate birthday) {
-        return !isJunior(birthday);
+        return calculateAge(birthday) > 18;
     }
 
 }
