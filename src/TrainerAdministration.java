@@ -31,9 +31,7 @@ public class TrainerAdministration {
     public List<CompetitionResult> getCompetitionResults() {
         return competitionResults;
     }
-    public List getSeniorTeam(){
-        return team.getSeniors();
-    }
+
 
 
 
@@ -128,7 +126,7 @@ public class TrainerAdministration {
         var foundMember = club.findMemberByMemberId(memberId);
         if (memberId != 0) {
             return trainingResults.stream()
-                    .filter(i -> i.getMember() == foundMember)
+                    . filter(i -> i.getMember() == foundMember)
                     .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
                     .limit(5)
                     .toList();

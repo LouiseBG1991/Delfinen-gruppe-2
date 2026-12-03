@@ -1,6 +1,4 @@
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class Club {
@@ -93,24 +91,22 @@ public class Club {
         member.addMemberShip(memberShip);
     }
 
-    // fields
-    private List<TrainingResult> trainingResults = new ArrayList<>();
-    private List<CompetitionResult> competitionResults = new ArrayList<>();
+    // Opdateret
 
     public void addTrainingResult(TrainingResult result) {
-        trainingResults.add(result);
+        trainerAdministration.addTrainingResults(result);
     }
 
     public void addCompetitionResult(CompetitionResult result) {
-        competitionResults.add(result);
+        trainerAdministration.addCompetitionResults(result);
     }
 
     public List<TrainingResult> getTrainingResults() {
-        return trainingResults;
+        return trainerAdministration.getTrainingResults();
     }
 
     public List<CompetitionResult> getCompetitionResults() {
-        return competitionResults;
+        return trainerAdministration.getCompetitionResults();
     }
 
     // Top 5 for en specifik disciplin
@@ -136,12 +132,12 @@ public class Club {
         return trainerAdministration.getTop5CompetitionForMember(memberId);
     }
 
-    public List getJuniorTeam() {
-        return trainerAdministration.getJuniorTeam();
+    public List<Member> getJuniorTeam() {
+        return team.getJuniors();
     }
 
-    public List getSeniorTeam() {
-        return trainerAdministration.getSeniorTeam();
+    public List<Member> getSeniorTeam() {
+        return team.getSeniors();
     }
 
 
