@@ -63,12 +63,11 @@ public class ClubLoader {
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             String line;
             while ((line = reader.readLine()) != null) {
+                if (line.isBlank()) continue;
                 MemberShip memberShip = csvMapper.memberShipFromCsv(line);
                 memberShips.add(memberShip);
             }
         }
         return memberShips; // færdig
     }
-
-
 }

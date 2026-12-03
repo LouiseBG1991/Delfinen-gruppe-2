@@ -40,7 +40,7 @@ void main(String[] args) {
     UI ui = new UI(club);
     ui.Run();
 
-
+    
     try {
         clubSaver.saveMembers(club.getMembers(), "members.csv");
         clubSaver.saveTrainingResults(club.getTrainingResults(), "trainingresults.csv");
@@ -50,11 +50,6 @@ void main(String[] args) {
         IO.println("Kunne ikke gemmes. ");
 
     }
-
-
-
-
-
 
 
 }

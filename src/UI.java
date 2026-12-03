@@ -129,7 +129,7 @@ public class UI {
     }
 
     public void showCompetitionResultsForMember(){
-        var temp = club.getTop5CompetetionsForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
+        var temp = club.getTop5CompetitionResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
         IO.println("-------------------TOP 5 BEDSTE STÆVNERESULTATER----------------");
         for (int i = 0; i < temp.size(); i++) {
             IO.println(temp.get(i));
