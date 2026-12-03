@@ -5,7 +5,6 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class ClubSaver {
-    private String delimiter = ",";
     private CsvMapper csvMapper;
 
     public ClubSaver(CsvMapper csvMapper) {
