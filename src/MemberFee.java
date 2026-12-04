@@ -70,8 +70,4 @@ public class MemberFee {
             return 1600;
         }
     }
-//
-//    public double calculateMemberFee(Member member) {
-//        return Math.round((calculateYearlyMemberFee(member) / 12)* 100.0)/100.0;
-//    }
 }

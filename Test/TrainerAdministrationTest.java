@@ -36,64 +36,6 @@ class TrainerAdministrationTest {
     }
 
     @Test
-    void getBestSeniorResultInEachDisciplineTest(){
-        // Arrange
-        TrainingResult slowSeniorCrawl = new TrainingResult(senior1, Discipline.Crawl, 60.5, LocalDate.now());
-        TrainingResult fastSeniorCrawl = new TrainingResult(senior2, Discipline.Crawl, 55.2, LocalDate.now());
-        TrainingResult fasterJuniorCrawl = new TrainingResult(junior1, Discipline.Crawl, 50.0, LocalDate.now());
-        TrainingResult seniorButterfly = new TrainingResult(senior1, Discipline.Butterfly, 70.2, LocalDate.now());
-
-        admin.addTrainingResults(slowSeniorCrawl);
-        admin.addTrainingResults(fastSeniorCrawl);
-        admin.addTrainingResults(fasterJuniorCrawl);
-        admin.addTrainingResults(seniorButterfly);
-
-        // Act
-        List<TrainingResult> bestSeniorResults = admin.getBestSeniorResultInEachDiscipline();
-
-        // Assert
-        assertEquals(2, bestSeniorResults.size()); //Kun resultater i 2 discipliner for senior
-        assertTrue(bestSeniorResults.contains(fastSeniorCrawl)); // vælge den hurtigste senior i Crawl
-        assertTrue(bestSeniorResults.contains(seniorButterfly)); // vælger senior-resultatet i Butterfly
-        assertFalse(bestSeniorResults.contains(fasterJuniorCrawl)); // Junior-Resultater må ikke komme med i senior-listen = false
-
-    }
-
-    @Test
-    void getBestJuniorResultInEachDisciplineTest(){
-        // Arrange
-        TrainingResult slowJuniorCrawl = new TrainingResult(junior1, Discipline.Crawl, 60.5, LocalDate.now());
-        TrainingResult fastJuniorCrawl = new TrainingResult(junior2, Discipline.Crawl, 55.2, LocalDate.now());
-        TrainingResult fasterSeniorCrawl = new TrainingResult(senior1, Discipline.Crawl, 50.0, LocalDate.now());
-        TrainingResult juniorRygcrawl = new TrainingResult(junior1, Discipline.Rygcrawl, 70.2, LocalDate.now());
-
-
-        admin.addTrainingResults(slowJuniorCrawl);
-        admin.addTrainingResults(fastJuniorCrawl);
-        admin.addTrainingResults(fasterSeniorCrawl);
-        admin.addTrainingResults(juniorRygcrawl);
-
-        // Act
-        List<TrainingResult> bestJuniorResults = admin.getBestJuniorResultInEachDiscipline();
-
-        // Assert
-        assertEquals(2, bestJuniorResults.size());
-        assertTrue(bestJuniorResults.contains(fastJuniorCrawl));
-        assertTrue(bestJuniorResults.contains(juniorRygcrawl));
-        assertFalse(bestJuniorResults.contains(fasterSeniorCrawl));
-    }
-
-    @Test
-    void getBestResultWhenNoResultsExistTest(){
-        List<TrainingResult> seniorResults = admin.getBestSeniorResultInEachDiscipline();
-        assertTrue(seniorResults.isEmpty()); //Ingen resultater = true
-
-        List<TrainingResult> juniorResults = admin.getBestJuniorResultInEachDiscipline();
-        assertTrue(juniorResults.isEmpty());
-    }
-
-
-    @Test
     void getBestCompetitionResultInEachDisciplineTest(){
         // Arrange
         CompetitionResult slowSeniorCrawl = new CompetitionResult(senior1, Discipline.Crawl, 59.0,LocalDate.now(), "", 3,"");

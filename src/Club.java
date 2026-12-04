@@ -114,17 +114,6 @@ public class Club {
         return trainerAdministration.getTop5(discipline);
     }
 
-    //OBS: Skal lige kigges igennem
-
-    // Bedste tid i hver disciplin for junior og senior
-//    public List<TrainingResult> getBestJuniorResultInEachDiscipline(){
-//        return trainerAdministration.getBestJuniorResultInEachDiscipline();
-//    }
-//
-//    public List<TrainingResult> getBestSeniorResultInEachDiscipline(){
-//        return trainerAdministration.getBestSeniorResultInEachDiscipline();
-//    }
-
     // Personlig top 5 for et specifikt medlem
     public List<TrainingResult> getTop5TrainingResultForMember(int memberId){
         return trainerAdministration.getTop5TrainingResultForMember(memberId);
