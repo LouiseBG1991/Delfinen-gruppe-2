@@ -23,14 +23,7 @@ public class Club {
     public void addMember(Member member) {
         doesMemberIdAlreadyExist(member.getMemberId());
         members.add(member);
-
-        MemberFee memberfee = new MemberFee(member);
-        administration.addMemberFee(memberfee);
-
-        team.addMemberToTeam(member);
     }
-
-
     public List<Member> getMembers() {
         return members;
     }
@@ -51,24 +44,25 @@ public class Club {
     }
 
     public int membersInTotal() {
-
-        int membersInTotal = 0;
-        for (Member member : members) {
-            membersInTotal++;
-        }
-        return membersInTotal;
+        return members.size();
     }
 
-    //membersInTotal metode: Overvej at bruge members.size(); i stedet for til at returnerer antallet af elementer i listen
+    public List<MemberFee> getMemberFees() {
+        return administration.getMemberFees();
+    }
+
+    public void addMemberFee(MemberFee memberFee) {
+        administration.addMemberFee(memberFee);
+    }
 
 
     //Henter historikken
-    public List<MemberShip> getMemberShipHistory(int memberId) {
-        Member member = findMemberByMemberId(memberId);
-        if (member != null) {
-            return member.getMemberShips();
+    public List<MemberShip> getMemberShips() {
+        List<MemberShip> memberShips = new ArrayList<>();
+        for (Member member : members) {
+            memberShips.addAll(member.getMemberShips());
         }
-        return new ArrayList<>();
+        return memberShips;
     }
 
     //Henter aktuelle medlemskab
@@ -89,6 +83,9 @@ public class Club {
             throw new IllegalArgumentException();
         }
         member.addMemberShip(memberShip);
+        MemberFee memberfee = new MemberFee(member);
+        administration.addMemberFee(memberfee);
+        team.addMemberToTeam(member);
     }
 
     // Opdateret

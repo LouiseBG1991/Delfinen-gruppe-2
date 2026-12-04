@@ -43,6 +43,21 @@ public class UI {
         }
     }
 
+    private String readString(String prompt) {
+        String input = "";
+        while (input.isEmpty()) {
+            input = IO.readln(prompt).trim();
+
+            if (input.isEmpty()) {
+                IO.println("Feltet må ikke være tomt. Prøv igen");
+
+            }
+        }
+
+        return input;
+
+    }
+
     // ---------- Hovedmenu ----------
 
     public void Run() {
@@ -72,7 +87,7 @@ public class UI {
         IO.println("0. Afslut");
     }
 
-    // ---------- Træner ----------
+    // ---------- Trænermenu ----------
 
     public void ShowTrainerMenu() {
         boolean trainerIsRunning = true;
@@ -100,43 +115,7 @@ public class UI {
         }
     }
 
-    public void showMemberMenu() {
-        boolean memberIsRunning = true;
-        while (memberIsRunning) {
-            IO.println();
-            IO.println("1. Top 5 i disciplin");
-            IO.println("2. Top 5 i Træningsresultater");
-            IO.println("0. Tilbage");
-
-            int memberChoice = readInt("Vælg en mulighed: ");
-
-            switch (memberChoice) {
-                case 1 -> showTrainingResultsForMember();
-                case 2 -> showCompetitionResultsForMember();
-                case 3 -> showDisciplines();
-                case 0 -> memberIsRunning = false;
-                default -> IO.println("Ugyldigt valg.");
-            }
-        }
-    }
-
-    public void showTrainingResultsForMember() {
-        var temp = club.getTop5TrainingResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
-        IO.println("-------------------TOP 5 BEDSTE TRÆNINGSRESULTATER----------------");
-        for (int i = 0; i < temp.size(); i++) {
-            IO.println(temp.get(i));
-        }
-    }
-
-    public void showCompetitionResultsForMember(){
-        var temp = club.getTop5CompetitionResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
-        IO.println("-------------------TOP 5 BEDSTE STÆVNERESULTATER----------------");
-        for (int i = 0; i < temp.size(); i++) {
-            IO.println(temp.get(i));
-        }
-    }
-
-    public void createSwimResult() {
+    private void createSwimResult() {
         IO.println();
         IO.println("---------Tilføj svømmeresultat---------");
         IO.println();
@@ -232,7 +211,45 @@ public class UI {
         }
     }
 
-    // ---------- Formand ----------
+    // -------------Medlemsmenu----------------
+
+    public void showMemberMenu() {
+        boolean memberIsRunning = true;
+        while (memberIsRunning) {
+            IO.println();
+            IO.println("1. Top 5 i disciplin");
+            IO.println("2. Top 5 i Træningsresultater");
+            IO.println("0. Tilbage");
+
+            int memberChoice = readInt("Vælg en mulighed: ");
+
+            switch (memberChoice) {
+                case 1 -> showTrainingResultsForMember();
+                case 2 -> showCompetitionResultsForMember();
+                case 3 -> showDisciplines();
+                case 0 -> memberIsRunning = false;
+                default -> IO.println("Ugyldigt valg.");
+            }
+        }
+    }
+
+    private void showTrainingResultsForMember() {
+        var temp = club.getTop5TrainingResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
+        IO.println("-------------------TOP 5 BEDSTE TRÆNINGSRESULTATER----------------");
+        for (int i = 0; i < temp.size(); i++) {
+            IO.println(temp.get(i));
+        }
+    }
+
+    private void showCompetitionResultsForMember(){
+        var temp = club.getTop5CompetitionResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
+        IO.println("-------------------TOP 5 BEDSTE STÆVNERESULTATER----------------");
+        for (int i = 0; i < temp.size(); i++) {
+            IO.println(temp.get(i));
+        }
+    }
+
+    // ---------- Formandsmenu ----------
 
     public void ShowChairmanMenu() {
         boolean chairmanIsRunning = true;
@@ -242,6 +259,7 @@ public class UI {
             IO.println("1. Opret medlem");
             IO.println("2. Rediger medlem");
             IO.println("3. Vis medlemmer");
+            IO.println("4. Se medlemskabshistorik");
             IO.println("0. Tilbage");
 
             int chairmanChoice = readInt("Vælg en mulighed: ");
@@ -249,28 +267,15 @@ public class UI {
                 case 1 -> registerMember();
                 case 2 -> editMember();
                 case 3 -> showMembers();
+                case 4 -> printMemberShipHistory();
                 case 0 -> chairmanIsRunning = false;
                 default -> IO.println("Ugyldigt valg.");
             }
         }
     }
 
-    public String readString(String message) {
-        String input = "";
-        while (input.isEmpty()) {
-            input = IO.readln(message).trim();
 
-            if (input.isEmpty()) {
-                IO.println("Feltet må ikke være tomt. Prøv igen");
-
-            }
-        }
-
-        return input;
-
-    }
-
-    public void registerMember() {
+    private void registerMember() {
         IO.println();
         IO.println("--------Registrer nyt medlem---------");
         IO.println();
@@ -316,10 +321,12 @@ public class UI {
         }
         LocalDate birthday = readDate("Indtast fødselsdato (yyyy-mm-dd): ");
 
-        MemberShip memberShip = chooseMemberShip();
-
-        Member member = new Member(memberId, name, address, phoneNumber, email, birthday, memberShip);
+        Member member = new Member(memberId, name, address, phoneNumber, email, birthday);
         club.addMember(member);
+
+        MemberShip memberShip = chooseMemberShip(memberId);
+
+        club.addMembership(memberId, memberShip);
 
         IO.println();
         IO.println("Medlem registreret.");
@@ -327,7 +334,7 @@ public class UI {
         IO.println(member);
     }
 
-    public void editMember() {
+    private void editMember() {
         IO.println();
         IO.println("---------Rediger medlem---------");
         IO.println();
@@ -355,7 +362,7 @@ public class UI {
             IO.println("2. Ændre email");
             IO.println("3. Ændre adresse");
             IO.println("4. Ændre telefonnummer");
-            IO.println("5. Ændre medlemskab");
+            IO.println("5. Opret medlemsskab for ny sæson");
             IO.println("0. Gå tilbage");
 
             int editWhat = readInt("\nHvad vil du gerne ændre? ");
@@ -366,7 +373,9 @@ public class UI {
                 case 2 -> member.setEmail(IO.readln("Indtast ny email: ").trim());
                 case 3 -> member.setAddress(readString("Indtast ny adresse: ").trim());
                 case 4 -> member.setPhoneNumber(IO.readln("Indtast nyt telefonnummer: ").trim());
-                case 5 -> member.setMembership(chooseMemberShip());
+                case 5 -> {MemberShip memberShip = chooseMemberShip(member.getMemberId());
+                    club.addMembership(member.getMemberId(), memberShip);
+                }
                 case 0 -> {
                     editIsRunning = false;
                     changed = false;
@@ -389,7 +398,7 @@ public class UI {
         }
     }
 
-    public void showMembers() {
+    private void showMembers() {
         IO.println();
         IO.println("---------Vis oversigt over medlemmer---------");
         IO.println();
@@ -406,8 +415,8 @@ public class UI {
         }
     }
 
-    private MemberShip chooseMemberShip() {
-        MemberShip memberShip = new MemberShip();
+    private MemberShip chooseMemberShip(int memberId) {
+        MemberShip memberShip = new MemberShip(memberId, LocalDate.now().getYear());
 
         while (memberShip.getStatus() == MemberShipStatus.NONE) {
             IO.println("""
@@ -429,8 +438,11 @@ public class UI {
         return memberShip;
     }
 
-    private void printMemberShipHistory(int memberId) {
-        List<MemberShip> history = club.getMemberShipHistory(memberId);
+    private void printMemberShipHistory() {
+
+        int memberId = readInt("Indtast medlemsnummer: ");
+
+        List<MemberShip> history = club.getMemberShips();
 
         if (history == null) {
             IO.println("Medlemmet blev ikke fundet.");
@@ -444,25 +456,25 @@ public class UI {
 
         for (MemberShip ms : history) {
             String statusText = switch (ms.getStatus()) {
-                case ACTIVE -> "Aktiv";
-                case PASSIVE -> "Passiv";
+                case ACTIVE -> "aktiv";
+                case PASSIVE -> "passiv";
                 default -> "Ukendt";
             };
             IO.println("Medlemmet var " + statusText + " i " + ms.getSeasonYear());
         }
     }
 
-    private void addMemberShipToMember() {
-        int memberId = readInt("Indtast medlemsnummer: ");
-        MemberShip memberShip = chooseMemberShip();
-
-        try {
-            club.addMembership(memberId, memberShip);
-            IO.println("Medlemskab tilføjet.");
-        } catch (IllegalArgumentException e) {
-            IO.println("Medlemmet har allerede et medlemskab for denne sæsson.");
-        }
-    }
+//    private void addMemberShipToMember() { brug i vælg nyt medlemsskab
+//        int memberId = readInt("Indtast medlemsnummer: ");
+//        MemberShip memberShip = chooseMemberShip(memberId);
+//
+//        try {
+//            club.addMembership(memberId, memberShip);
+//            IO.println("Medlemskab tilføjet.");
+//        } catch (IllegalArgumentException e) {
+//            IO.println("Medlemmet har allerede et medlemskab for denne sæsson.");
+//        }
+//    }
 
     private void chooseSwimmerType(MemberShip memberShip) {
         while (memberShip.getSwimmerType() == SwimmerType.NONE) {
@@ -487,7 +499,7 @@ public class UI {
 
     // ---------- Kasserer ----------
 
-    public void ShowKassererMenu() {
+    private void ShowKassererMenu() {
         boolean kassererIsRunning = true;
 
         while (kassererIsRunning) {
@@ -509,7 +521,7 @@ public class UI {
         }
     }
 
-    public void showExpectedAnnualRevenue() {
+    private void showExpectedAnnualRevenue() {
         IO.println();
         IO.println("---------Vis oversigt over forventet indtægt---------");
         IO.println();
@@ -518,7 +530,7 @@ public class UI {
         IO.println("Forventet indtægt: " + revenue + " kr.");
     }
 
-    public void showMembersWithOutstandingPayment() {
+    private void showMembersWithOutstandingPayment() {
         IO.println();
         IO.println("---------Vis oversigt over medlemmer i restance---------");
         IO.println();
@@ -535,7 +547,7 @@ public class UI {
         }
     }
 
-    public void registerPayment() {
+    private void registerPayment() {
         IO.println();
         IO.println("-----------Betaling af kontingent----------");
         IO.println();

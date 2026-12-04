@@ -22,7 +22,10 @@ public class Team {
     }
 
     public void addMemberToTeam(Member member) {
-       if(!member.getMembership().isActive() || member.getMembership().getSwimmerType() != SwimmerType.COMPETITIVE) {
+        MemberShip memberShip = member.getCurrentMemberShip();
+
+
+       if(!memberShip.isActive() || memberShip.getSwimmerType() != SwimmerType.COMPETITIVE) {
            return;
        }
        if(member.isJunior()) {

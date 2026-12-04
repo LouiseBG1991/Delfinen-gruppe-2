@@ -11,7 +11,7 @@ public class ClubSaver {
         this.csvMapper = csvMapper;
     }
 
-    public void saveMembers(List<Member> members, String filename) throws IOException { // færdig
+    public void saveMembers(List<Member> members, String filename) throws IOException {
         Path path = Path.of(filename);
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (Member member : members) {
@@ -21,7 +21,7 @@ public class ClubSaver {
         }
     }
 
-    public void saveTrainingResults(List<TrainingResult> trainingResults, String filename) throws IOException { // færdig
+    public void saveTrainingResults(List<TrainingResult> trainingResults, String filename) throws IOException {
         Path path = Path.of(filename);
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (TrainingResult trainingResult : trainingResults) {
@@ -31,7 +31,7 @@ public class ClubSaver {
         }
     }
 
-    public void saveCompetitionResults(List<CompetitionResult> competitionResults, String filename) throws IOException { //færdig
+    public void saveCompetitionResults(List<CompetitionResult> competitionResults, String filename) throws IOException {
         Path path = Path.of(filename);
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (CompetitionResult competitionResult : competitionResults) {
@@ -41,13 +41,24 @@ public class ClubSaver {
         }
     }
 
-    public void saveMemberships(List<MemberShip> memberShips, String filename) throws IOException { //færdig
+    public void saveMemberships(List<MemberShip> memberShips, String filename) throws IOException {
         Path path = Path.of(filename);
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (MemberShip memberShip : memberShips) {
                 writer.write(csvMapper.memberShipToCsv(memberShip));
                 writer.newLine();
             }
+        }
+    }
+
+    public void saveMemberFees(List<MemberFee> memberFees, String filename) throws IOException {
+        Path path = Path.of(filename);
+        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+            for (MemberFee memberFee : memberFees) {
+                writer.write(csvMapper.memberFeeToCsv(memberFee));
+                writer.newLine();
+            }
+
         }
     }
 
