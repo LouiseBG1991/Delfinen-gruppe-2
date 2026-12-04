@@ -52,7 +52,7 @@ public class Club {
     }
 
     public void addMemberFee(MemberFee memberFee) {
-        administration.addMemberFee(memberFee);
+            administration.addMemberFee(memberFee);
     }
 
 
@@ -83,8 +83,7 @@ public class Club {
             throw new IllegalArgumentException();
         }
         member.addMemberShip(memberShip);
-        MemberFee memberfee = new MemberFee(member);
-        administration.addMemberFee(memberfee);
+
         team.addMemberToTeam(member);
     }
 

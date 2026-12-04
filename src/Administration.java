@@ -10,11 +10,24 @@ public class Administration {
     }
 
     public void addMemberFee(MemberFee memberFee) {
-        memberFees.add(memberFee);
+        if (!doesMemberHaveAFee(memberFee.getMemberShip())) {
+            memberFees.add(memberFee);
+        }
     }
 
     public List<MemberFee> getMemberFees() {
         return memberFees;
+    }
+
+
+
+    public boolean doesMemberHaveAFee(MemberShip memberShip) {
+        for (MemberFee memberFee : memberFees) {
+            if(memberFee.getMemberShip().getMemberId() == memberShip.getMemberId() && memberFee.getMemberShip().getSeasonYear() == memberShip.getSeasonYear()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void setMemberFees(List<MemberFee> memberFees) {
