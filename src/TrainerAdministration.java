@@ -36,46 +36,6 @@ public class TrainerAdministration {
     }
 
 
-
-// Skal lige kigges igennem
-//    public List<TrainingResult> getBestJuniorResultInEachDiscipline() {
-//        return getBestResultInEachDiscipline(team.getJuniors());
-//    }
-//
-//    public List<TrainingResult> getBestSeniorResultInEachDiscipline() {
-//        return getBestResultInEachDiscipline(team.getSeniors());
-//    }
-//
-//
-//    public List<TrainingResult> getBestResultInEachDiscipline(List<Member> competitionSwimmers) {
-//        List<TrainingResult> bestResults = new ArrayList<>();
-//
-//        List<Discipline> disciplines = List.of(
-//                Discipline.Crawl,
-//                Discipline.Rygcrawl,
-//                Discipline.Brystsvømning,
-//                Discipline.Butterfly
-//        );
-//
-//        for (Discipline discipline : disciplines) {
-//
-//            TrainingResult bestResult = null;
-//
-//            for (TrainingResult result : trainingResults) {
-//                if (competitionSwimmers.contains(result.getMember()) && result.getDiscipline() == discipline) {
-//                    if (bestResult == null || result.getFinishTime() < bestResult.getFinishTime()) {
-//                        bestResult = result;
-//                    }
-//                }
-//            }
-//            if (bestResult != null) {
-//                bestResults.add(bestResult);
-//
-//            }
-//        }
-//        return bestResults;
-//    }
-
     public List<CompetitionResult> getBestCompetitionResultInEachDiscipline(List<Member> competitionSwimmers) {
         List<CompetitionResult> bestResults = new ArrayList<>();
 
