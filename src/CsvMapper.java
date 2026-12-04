@@ -13,9 +13,12 @@ public class CsvMapper {
     public Member memberFromCsv(String line) {
         String[] tokens = line.split(delimiter, -1);
         int memberID = Integer.parseInt(tokens[0]);
+        String name = tokens[1];
+        String address = tokens[2];
+        String phoneNumber = tokens[3];
+        String email = tokens[4];
         LocalDate birthday = LocalDate.parse(tokens[5]);
-        MemberShip memberShip = memberShipFromCsv(tokens[6] + delimiter + tokens[7]);
-        return new Member(memberID, tokens[1], tokens[2], tokens[3], tokens[4], birthday, memberShip); // færdig
+        return new Member(memberID, name, address, phoneNumber, email, birthday);
     }
 
     public String memberToCsv(Member member) {
@@ -24,9 +27,7 @@ public class CsvMapper {
                 + member.getAddress() + delimiter
                 + member.getPhoneNumber() + delimiter
                 + member.getEmail() + delimiter
-                + member.getBirthday() + delimiter
-                + member.getMembership().getStatus() + delimiter
-                + member.getMembership().getSwimmerType() + delimiter; // færdig
+                + member.getBirthday() + delimiter;
     }
 
 
@@ -42,7 +43,7 @@ public class CsvMapper {
         String competitionName = tokens[4];
         int placement = Integer.parseInt(tokens[5]);
         String place = tokens[6];
-        return new CompetitionResult(member, discipline, finishTime, date, competitionName, placement, place); // færdig
+        return new CompetitionResult(member, discipline, finishTime, date, competitionName, placement, place);
     }
 
     public String competitionResultsToCsv(CompetitionResult competitionResult) {
@@ -52,7 +53,7 @@ public class CsvMapper {
                 + competitionResult.getDate() + delimiter
                 + competitionResult.getCompetitionName() + delimiter
                 + competitionResult.getPlacement() + delimiter
-                + competitionResult.getPlace() + delimiter; // færdig
+                + competitionResult.getPlace() + delimiter;
 
     }
 
@@ -65,13 +66,13 @@ public class CsvMapper {
         Discipline discipline = Discipline.valueOf(tokens[1]);
         double finishTime = Double.parseDouble(tokens[2]);
         LocalDate date = LocalDate.parse(tokens[3]);
-        return new TrainingResult(member, discipline, finishTime, date); // færdig
+        return new TrainingResult(member, discipline, finishTime, date);
     }
     public String trainingResultsToCsv(TrainingResult trainingResult) {
         return trainingResult.getMember().getMemberId() + delimiter
                 + trainingResult.getDiscipline() + delimiter
                 + trainingResult.getFinishTime() + delimiter
-                + trainingResult.getDate() + delimiter; // færdig
+                + trainingResult.getDate() + delimiter;
     }
 
 
@@ -79,9 +80,11 @@ public class CsvMapper {
 
     public MemberShip memberShipFromCsv(String line) {
         String[] tokens = line.split(delimiter, -1);
-        MemberShipStatus status = MemberShipStatus.valueOf(tokens[0]);
-        SwimmerType swimmerType = SwimmerType.valueOf(tokens[1]);
-        MemberShip memberShip = new MemberShip();
+        int memberId = Integer.parseInt(tokens[0]);
+        int seasonYear = Integer.parseInt(tokens[1]);
+        MemberShipStatus status = MemberShipStatus.valueOf(tokens[2]);
+        SwimmerType swimmerType = SwimmerType.valueOf(tokens[3]);
+        MemberShip memberShip = new MemberShip(memberId, seasonYear);
 
         if (status == MemberShipStatus.ACTIVE) {
             memberShip.setActive(swimmerType);
@@ -89,11 +92,33 @@ public class CsvMapper {
             memberShip.setPassive();
         }
 
-        return memberShip; // færdig
+        return memberShip;
     }
 
     public String memberShipToCsv(MemberShip memberShip) {
-        return memberShip.getStatus() + delimiter + memberShip.getSwimmerType(); // færdig
+        return memberShip.getMemberId() + delimiter
+                + memberShip.getSeasonYear() + delimiter
+                + memberShip.getStatus() + delimiter
+                + memberShip.getSwimmerType();
+    }
+
+    public MemberFee memberFeeFromCsv(String line) {
+        String [] tokens = line.split(delimiter, -1);
+        int memberId = Integer.parseInt(tokens[0]);
+        Member member = club.findMemberByMemberId(memberId);
+        PaymentResult paymentResult = PaymentResult.valueOf(tokens[1]);
+        double amount = Double.parseDouble(tokens[2]);
+        LocalDate dueDate = LocalDate.parse(tokens[3]);
+
+        return new MemberFee(member, paymentResult, amount, dueDate);
+
+    }
+
+    public String memberFeeToCsv (MemberFee memberFee) {
+        return memberFee.getMember().getMemberId() + delimiter
+                + memberFee.getPaymentResult() + delimiter
+                + memberFee.getAmount() + delimiter
+                + memberFee.getDueDate();
     }
 
 

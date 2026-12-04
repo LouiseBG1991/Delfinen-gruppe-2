@@ -11,11 +11,20 @@ public class MemberFee {
 
     // Bruges når et nyt kontingent oprettes i programmet (sætter frist på 8 dage fra i dag)
     public MemberFee(Member member) {
-        this.memberShip = member.getMembership();
+        this.memberShip = member.getCurrentMemberShip();
         this.paymentResult = PaymentResult.NOT_PAID; // kontingentet er ikke betalt, når medlemmet oprettes
         this.amount = calculateFeeByMemberShip(member);
         this.member = member;
         this.dueDate = LocalDate.now().plusDays(8); // Sat frist til 8 dage fra oprettelse
+    }
+
+    public MemberFee (Member member, PaymentResult paymentResult, double amount, LocalDate dueDate) {
+        this.member = member;
+        this.memberShip = member.getCurrentMemberShip();
+        this.paymentResult = paymentResult;
+        this.amount = amount;
+        this.dueDate = dueDate;
+
     }
 
 
@@ -70,8 +79,5 @@ public class MemberFee {
             return 1600;
         }
     }
-//
-//    public double calculateMemberFee(Member member) {
-//        return Math.round((calculateYearlyMemberFee(member) / 12)* 100.0)/100.0;
-//    }
+
 }

@@ -13,6 +13,14 @@ public class Administration {
         memberFees.add(memberFee);
     }
 
+    public List<MemberFee> getMemberFees() {
+        return memberFees;
+    }
+
+    public void setMemberFees(List<MemberFee> memberFees) {
+        this.memberFees = memberFees;
+    }
+
     public double expectedAnnualRevenue() {
         double totalRevenue = 0;
 

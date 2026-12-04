@@ -5,11 +5,13 @@ public class MemberShip {
     private int seasonYear;
     private MemberShipStatus status;
     private SwimmerType swimmerType;
+    private int memberId;
 
 
     //Opretter et medlemskab uden valgt status endnu (NONE)
-    public MemberShip(){
-        this.seasonYear = LocalDate.now().getYear();
+    public MemberShip(int memberId, int seasonYear){
+        this.seasonYear = seasonYear;
+        this.memberId = memberId;
         this.status = MemberShipStatus.NONE;
         this.swimmerType = SwimmerType.NONE;
     }
@@ -18,6 +20,10 @@ public class MemberShip {
     public MemberShip(SwimmerType swimmerType) {
         this.seasonYear = LocalDate.now().getYear();
         setActive(swimmerType);
+    }
+
+    public int getMemberId() {
+        return memberId;
     }
 
     //Setters
@@ -33,7 +39,7 @@ public class MemberShip {
         }
     }
 
-    public int getSeasonYear() {
+    public int getSeasonYear() { //tilføj set
         return seasonYear;
     }
 

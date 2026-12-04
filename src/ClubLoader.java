@@ -1,4 +1,5 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,7 +24,7 @@ public class ClubLoader {
                 members.add(member);
             }
         }
-        return members; //færdig
+        return members;
     }
 
 
@@ -38,7 +39,7 @@ public class ClubLoader {
                 competitionResults.add(competitionResult);
             }
         }
-        return competitionResults; // færdig
+        return competitionResults;
     }
 
 
@@ -53,7 +54,7 @@ public class ClubLoader {
                 trainingResults.add(trainingResult);
             }
         }
-        return trainingResults; // færdig
+        return trainingResults;
     }
 
 
@@ -68,6 +69,22 @@ public class ClubLoader {
                 memberShips.add(memberShip);
             }
         }
-        return memberShips; // færdig
+        return memberShips;
     }
+
+    public List<MemberFee> loadMemberFees(String filename) throws IOException {
+        List<MemberFee> memberFees = new ArrayList<>();
+        Path path = Path.of(filename);
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.isBlank()) continue;
+                MemberFee memberFee = csvMapper.memberFeeFromCsv(line);
+                memberFees.add(memberFee);
+            }
+        }
+        return memberFees;
+
+    }
+
 }
