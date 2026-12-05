@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,21 +26,54 @@ public class Member {
 
     //Getters og setters
 
-    public List<Discipline> getDisciplines(){return disciplines;}
-    public int getMemberId() {return memberId;}
-    public String getName() {return name;}
-    public String getAddress() {return address;}
-    public String getPhoneNumber() {return phoneNumber;}
-    public String getEmail() {return email;}
-    public LocalDate getBirthday() {return birthday;}
-    public List<MemberShip> getMemberShips() {return memberShips;}
+    public List<Discipline> getDisciplines() {
+        return disciplines;
+    }
+
+    public int getMemberId() {
+        return memberId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public LocalDate getBirthday() {
+        return birthday;
+    }
+
+    public List<MemberShip> getMemberShips() {
+        return memberShips;
+    }
 
 
-    public void setName(String name) {this.name = name;}
-    public void setAddress(String address) {this.address = address;}
-    public void setEmail(String email) {this.email = email;}
-    public void setPhoneNumber(String phoneNumber) {this.phoneNumber = phoneNumber;}
+    public void setName(String name) {
+        this.name = name;
+    }
 
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
 
 
     public MemberShip getCurrentMemberShip() {
@@ -65,39 +99,35 @@ public class Member {
     }
 
     public void addDiscipline(Discipline discipline) {
-        if(!disciplines.contains(discipline)) {
+        if (!disciplines.contains(discipline)) {
             disciplines.add(discipline);
         }
     }
 
-    //ret
 
     public boolean isJunior() {
-        MemberShip memberShip = getCurrentMemberShip();
-        return memberShip.isJunior(this.birthday);
+        return getAge() < 18;
     }
 
     public boolean isSenior() {
-        MemberShip memberShip = getCurrentMemberShip();
-        return memberShip.isSenior(this.birthday);
+        return !isJunior();
     }
 
     public int getAge() {
-        MemberShip memberShip = getCurrentMemberShip();
-        return memberShip.calculateAge(this.birthday);
+        return Period.between(birthday, LocalDate.now()).getYears();
     }
 
 
     @Override
     public String toString() {
-        return String.format ("""
+        return String.format("""
                 Medlemsnummer: %s
                 Navn: %s
                 Adresse: %s
                 Telefonnummer: %s
                 Email: %s
                 Fødselsdato: %s
-                """, memberId, name, address, phoneNumber,email, birthday);
+                """, memberId, name, address, phoneNumber, email, birthday);
     }
 
 

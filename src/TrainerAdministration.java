@@ -31,7 +31,7 @@ public class TrainerAdministration {
         return competitionResults;
     }
 
-    public List getJuniorTeam(){
+    public List<Member> getJuniorTeam(){
         return team.getJuniors();
     }
 
@@ -73,26 +73,19 @@ public class TrainerAdministration {
     }
 
     public List<CompetitionResult> getTop5CompetitionForMember(int memberId) {
-        if (memberId != 0) {
-            return competitionResults.stream()
-                    .filter(i -> i.getMember().getMemberId() == memberId)
-                    .sorted(Comparator.comparingDouble(CompetitionResult::getFinishTime))
-                    .limit(5)
-                    .toList();
-
-        }
-        return new ArrayList<>();
+        return competitionResults.stream()
+                .filter(i -> i.getMember().getMemberId() == memberId)
+                .sorted(Comparator.comparingDouble(CompetitionResult::getFinishTime))
+                .limit(5)
+                .toList();
     }
 
     public List<TrainingResult> getTop5TrainingResultForMember(int memberId) {
-        if (memberId != 0) {
-            return trainingResults.stream()
-                    . filter(i -> i.getMember().getMemberId() == memberId)
-                    .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
-                    .limit(5)
-                    .toList();
-        }
-        return new ArrayList<>();
+        return trainingResults.stream()
+                .filter(i -> i.getMember().getMemberId() == memberId)
+                .sorted(Comparator.comparingDouble(TrainingResult::getFinishTime))
+                .limit(5)
+                .toList();
     }
 
 }

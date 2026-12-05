@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +53,7 @@ public class Club {
     }
 
     public void addMemberFee(MemberFee memberFee) {
-            administration.addMemberFee(memberFee);
+        administration.addMemberFee(memberFee);
     }
 
 
@@ -84,7 +85,10 @@ public class Club {
         }
         member.addMemberShip(memberShip);
 
-        team.addMemberToTeam(member);
+        // Only this season's membership decides team placement
+        if (memberShip.getSeasonYear() == LocalDate.now().getYear()) {
+            team.addMemberToTeam(member);
+        }
     }
 
     // Opdateret
@@ -125,6 +129,20 @@ public class Club {
 
     public List<Member> getSeniorTeam() {
         return team.getSeniors();
+    }
+
+    // skifter hold for et medlem hvis medlemskabet ændres
+    public void refreshTeam(Member member) {
+        team.removeMemberFromTeam(member);
+        team.addMemberToTeam(member);
+    }
+
+    public boolean removeUnpaidFee(MemberShip memberShip) {
+        return administration.removeUnpaidFee(memberShip);
+    }
+
+    public boolean isOnTeam(Member member) {
+        return team.isOnTeam(member);
     }
 
 

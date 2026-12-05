@@ -4,8 +4,16 @@ public class CsvMapper {
     private final String delimiter = ",";
     public Club club;
 
-    public CsvMapper (Club club) {
+    public CsvMapper(Club club) {
         this.club = club;
+    }
+
+    private Member findMemberOrThrow(int memberId) {
+        Member member = club.findMemberByMemberId(memberId);
+        if (member == null) {
+            throw new IllegalArgumentException("Ukendt medlemsnummer: " + memberId);
+        }
+        return member;
     }
 
     // Members
@@ -27,16 +35,13 @@ public class CsvMapper {
                 + member.getAddress() + delimiter
                 + member.getPhoneNumber() + delimiter
                 + member.getEmail() + delimiter
-                + member.getBirthday() + delimiter;
+                + member.getBirthday();
     }
-
-
-     // CompetitionResults
+    // CompetitionResults
 
     public CompetitionResult competitionResultFromCsv(String line) {
         String[] tokens = line.split(delimiter, -1);
-        int memberId = Integer.parseInt(tokens[0]);
-        Member member = club.findMemberByMemberId(memberId);
+        Member member = findMemberOrThrow(Integer.parseInt(tokens[0]));
         Discipline discipline = Discipline.valueOf(tokens[1]);
         double finishTime = Double.parseDouble(tokens[2]);
         LocalDate date = LocalDate.parse(tokens[3]);
@@ -53,28 +58,26 @@ public class CsvMapper {
                 + competitionResult.getDate() + delimiter
                 + competitionResult.getCompetitionName() + delimiter
                 + competitionResult.getPlacement() + delimiter
-                + competitionResult.getPlace() + delimiter;
-
+                + competitionResult.getPlace();
     }
 
     // TrainingResults
 
     public TrainingResult trainingResultsFromCsv(String line) {
         String[] tokens = line.split(delimiter, -1);
-        int memberId = Integer.parseInt(tokens[0]);
-        Member member = club.findMemberByMemberId(memberId);
+        Member member = findMemberOrThrow(Integer.parseInt(tokens[0]));
         Discipline discipline = Discipline.valueOf(tokens[1]);
         double finishTime = Double.parseDouble(tokens[2]);
         LocalDate date = LocalDate.parse(tokens[3]);
         return new TrainingResult(member, discipline, finishTime, date);
     }
-    public String trainingResultsToCsv(TrainingResult trainingResult) {
-        return trainingResult.getMember().getMemberId() + delimiter
-                + trainingResult.getDiscipline() + delimiter
-                + trainingResult.getFinishTime() + delimiter
-                + trainingResult.getDate() + delimiter;
-    }
 
+    public String trainingResultsToCsv(TrainingResult r) {
+        return r.getMember().getMemberId() + delimiter
+                + r.getDiscipline() + delimiter
+                + r.getFinishTime() + delimiter
+                + r.getDate();
+    }
 
     // Memberships
 
@@ -91,7 +94,6 @@ public class CsvMapper {
         } else if (status == MemberShipStatus.PASSIVE) {
             memberShip.setPassive();
         }
-
         return memberShip;
     }
 
@@ -102,24 +104,36 @@ public class CsvMapper {
                 + memberShip.getSwimmerType();
     }
 
+
     public MemberFee memberFeeFromCsv(String line) {
-        String [] tokens = line.split(delimiter, -1);
-        int memberId = Integer.parseInt(tokens[0]);
-        Member member = club.findMemberByMemberId(memberId);
+        String[] tokens = line.split(delimiter, -1);
+        Member member = findMemberOrThrow(Integer.parseInt(tokens[0]));
         PaymentResult paymentResult = PaymentResult.valueOf(tokens[1]);
         double amount = Double.parseDouble(tokens[2]);
         LocalDate dueDate = LocalDate.parse(tokens[3]);
+        boolean hasSeason = tokens.length > 4 && !tokens[4].isBlank();
 
-        return new MemberFee(member, paymentResult, amount, dueDate);
-
+        MemberShip memberShip = null;
+        for (MemberShip membership : member.getMemberShips()) {
+            if (hasSeason) {
+                if (membership.getSeasonYear() == Integer.parseInt(tokens[4].trim())) {
+                    memberShip = membership;
+                }
+            } else if (memberShip == null || membership.getSeasonYear() > memberShip.getSeasonYear()) {
+                memberShip = membership;
+            }
+        }
+        if (memberShip == null) {
+            throw new IllegalArgumentException("Intet medlemskab fundet til kontingentet");
+        }
+        return new MemberFee(member, memberShip, paymentResult, amount, dueDate);
     }
 
-    public String memberFeeToCsv (MemberFee memberFee) {
+    public String memberFeeToCsv(MemberFee memberFee) {
         return memberFee.getMember().getMemberId() + delimiter
                 + memberFee.getPaymentResult() + delimiter
                 + memberFee.getAmount() + delimiter
-                + memberFee.getDueDate();
+                + memberFee.getDueDate() + delimiter
+                + memberFee.getMemberShip().getSeasonYear();
     }
-
-
 }

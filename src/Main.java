@@ -4,42 +4,41 @@ void main(String[] args) {
     CsvMapper csvMapper = new CsvMapper(club);
     ClubSaver clubSaver = new ClubSaver(csvMapper);
     ClubLoader clubLoader = new ClubLoader(csvMapper);
-//    String clubPath = args[0];
-
-
-
-
-
+//har rettet inden i loopet så hver gang den går igennem et member, at den kører en try/catch
     try {
-        List<Member> loadMembers = clubLoader.loadMembers("members.csv");
-        for (Member member : loadMembers) {
-            club.addMember(member);
+        for (Member member : clubLoader.loadMembers("members.csv")) {
+            try {
+                club.addMember(member);
+            } catch (IllegalArgumentException e) {
+                IO.println("Medlemsnummer " + member.getMemberId() + " findes allerede - springer over.");
+            }
         }
     } catch (IOException e) {
         IO.println("Kunne ikke finde members.csv");
     }
 
     try {
-        List<MemberShip> loadMemberShips = clubLoader.loadMemberShips("memberships.csv");
-        for (MemberShip memberShip : loadMemberShips) {
-            club.addMembership(memberShip.getMemberId(), memberShip);
+        for (MemberShip memberShip : clubLoader.loadMemberShips("memberships.csv")) {
+            try {
+                club.addMembership(memberShip.getMemberId(), memberShip);
+            } catch (IllegalArgumentException e) {
+                IO.println("Springer medlemskab over (ukendt medlem eller dublet): medlem " + memberShip.getMemberId());
+            }
         }
-    } catch (Exception e) {
+    } catch (IOException e) {
         IO.println("Kunne ikke finde memberships.csv");
     }
 
     try {
-        List<MemberFee> loadMemberFees = clubLoader.loadMemberFees("memberfees.csv");
-        for (MemberFee memberfee : loadMemberFees) {
-            club.addMemberFee(memberfee);
+        for (MemberFee memberFee : clubLoader.loadMemberFees("memberfees.csv")) {
+            club.addMemberFee(memberFee);
         }
     } catch (IOException e) {
         IO.println("Kunne ikke finde memberfees.csv");
     }
 
     try {
-        List<TrainingResult> loadTrainingResults = clubLoader.loadTrainingResults("trainingresults.csv");
-        for (TrainingResult trainingResult : loadTrainingResults) {
+        for (TrainingResult trainingResult : clubLoader.loadTrainingResults("trainingresults.csv")) {
             club.addTrainingResult(trainingResult);
         }
     } catch (IOException e) {
@@ -47,8 +46,7 @@ void main(String[] args) {
     }
 
     try {
-        List<CompetitionResult> loadCompetitionResults = clubLoader.loadCompetitionResults("competitionresults.csv");
-        for (CompetitionResult competitionResult : loadCompetitionResults) {
+        for (CompetitionResult competitionResult : clubLoader.loadCompetitionResults("competitionresults.csv")) {
             club.addCompetitionResult(competitionResult);
         }
     } catch (IOException e) {
@@ -57,7 +55,7 @@ void main(String[] args) {
 
     UI ui = new UI(club);
     ui.Run();
-    
+
     try {
         clubSaver.saveMembers(club.getMembers(), "members.csv");
         clubSaver.saveMemberships(club.getMemberShips(), "memberships.csv");
@@ -67,8 +65,5 @@ void main(String[] args) {
         IO.println("Alle data blev gemt.");
     } catch (IOException e) {
         IO.println("Kunne ikke gemmes. ");
-
     }
-
-
 }

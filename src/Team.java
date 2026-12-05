@@ -7,10 +7,9 @@ public class Team {
     private List<Member> juniors;
     private List<Member> seniors;
 
-    public Team () {
+    public Team() {
         this.juniors = new ArrayList<>();
         this.seniors = new ArrayList<>();
-
     }
 
     public List<Member> getJuniors() {
@@ -21,19 +20,29 @@ public class Team {
         return seniors;
     }
 
+    public boolean isOnTeam(Member member) {
+        return juniors.contains(member) || seniors.contains(member);
+    }
+
+    public void removeMemberFromTeam(Member member) {
+        juniors.remove(member);
+        seniors.remove(member);
+    }
+
     public void addMemberToTeam(Member member) {
         MemberShip memberShip = member.getCurrentMemberShip();
 
-
-       if(!memberShip.isActive() || memberShip.getSwimmerType() != SwimmerType.COMPETITIVE) {
-           return;
-       }
-       if(member.isJunior()) {
-           juniors.add(member);
-       } else {
-           seniors.add(member);
-       }
-
+        if (memberShip == null || !memberShip.isActive() || memberShip.getSwimmerType() != SwimmerType.COMPETITIVE) {
+            return;
+        }
+        if (isOnTeam(member)) {
+            return; // no duplicates
+        }
+        if (member.isJunior()) {
+            juniors.add(member);
+        } else {
+            seniors.add(member);
+        }
     }
 
     public String toString() {

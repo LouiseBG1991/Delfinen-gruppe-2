@@ -26,7 +26,11 @@ public class UI {
     private double readDouble(String prompt) {
         while (true) {
             try {
-                return Double.parseDouble(IO.readln(prompt).trim().replace(",", "."));
+                double value = Double.parseDouble(IO.readln(prompt).trim().replace(",", "."));
+                if (value > 0) {
+                    return value;
+                }
+                IO.println("Tiden skal være større end 0.");
             } catch (NumberFormatException e) {
                 IO.println("Indtast venligst et tal (f.eks. 62.45).");
             }
@@ -56,6 +60,60 @@ public class UI {
 
         return input;
 
+    }
+
+    private int readPositiveInt(String prompt) {
+        while (true) {
+            int value = readInt(prompt);
+            if (value > 0) {
+                return value;
+            }
+            IO.println("Tallet skal være større end 0.");
+        }
+    }
+
+    private String readPhoneNumber() {
+        while (true) {
+            String input = IO.readln("Indtast telefonnummer: ").trim();
+            if (input.matches("^\\d{8}$")) {
+                return input;
+            }
+            IO.println("Ugyldigt telefonnummer. Prøv igen med otte cifre");
+        }
+    }
+
+    private String readEmail() {
+        while (true) {
+            String input = IO.readln("Indtast email: ").trim();
+            if (input.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$")) {
+                return input;
+            }
+            IO.println("Ugyldig email. Prøv igen med f.eks. navn@mail.dk");
+        }
+    }
+
+    private LocalDate readBirthday() {
+        while (true) {
+            LocalDate date = readDate("Indtast fødselsdato (yyyy-mm-dd): ");
+            if (date.isBefore(LocalDate.now())) {
+                return date;
+            }
+            IO.println("Fødselsdatoen skal være i fortiden.");
+        }
+    }
+
+    // New fee: not paid, due in 8 days
+    private MemberFee createFee(Member member, MemberShip memberShip) {
+        return new MemberFee(member, memberShip, PaymentResult.NOT_PAID,
+                MemberFee.calculateFeeByMemberShip(member, memberShip), LocalDate.now().plusDays(8));
+    }
+
+    private Member askForMember() {
+        Member member = club.findMemberByMemberId(readInt("Hvad er dit medlemsnummer: "));
+        if (member == null) {
+            IO.println("Medlemmet findes ikke.");
+        }
+        return member;
     }
 
     // ---------- Hovedmenu ----------
@@ -127,21 +185,11 @@ public class UI {
             IO.println("Medlemmet findes ikke.");
             return;
         }
-        if (member.isJunior() || !member.isSenior()) {
-            List juniorTeam = club.getJuniorTeam();
-            for (int i = 0; i < juniorTeam.size(); i++) {
-                if (juniorTeam.get(i) == member) {
-                    return;
-                }
-            }
-            List seniorTeam = club.getSeniorTeam();
-            for (int i = 0; i < seniorTeam.size(); i++) {
-                if (seniorTeam.get(i) == member){
-                    return;
-                }
-            }
+        if (!club.isOnTeam(member)) {
+            IO.println("Medlemmet er ikke aktiv konkurrencesvømmer (ikke på et hold).");
+            return;
         }
-            Discipline discipline = chooseDiscipline();
+        Discipline discipline = chooseDiscipline();
         double time = readDouble("Tid i sekunder: ");
         LocalDate date = readDate("Dato (yyyy-mm-dd): ");
 
@@ -151,9 +199,9 @@ public class UI {
             TrainingResult result = new TrainingResult(member, discipline, time, date);
             club.addTrainingResult(result);
         } else {
-            String eventName = IO.readln("Navn på stævne: ").trim();
-            int placement = readInt("Placering: ");
-            String location = IO.readln("Sted: ");
+            String eventName = readString("Navn på stævne: ");
+            int placement = readPositiveInt("Placering: ");
+            String location = readString("Sted: ");
             CompetitionResult result = new CompetitionResult(member, discipline, time, date, eventName, placement, location);
             club.addCompetitionResult(result);
         }
@@ -217,8 +265,9 @@ public class UI {
         boolean memberIsRunning = true;
         while (memberIsRunning) {
             IO.println();
-            IO.println("1. Top 5 i disciplin");
-            IO.println("2. Top 5 i Træningsresultater");
+            IO.println("1. Mine bedste træningsresultater (top 5)");
+            IO.println("2. Mine bedste stævneresultater (top 5)");
+            IO.println("3. Svømmediscipliner");
             IO.println("0. Tilbage");
 
             int memberChoice = readInt("Vælg en mulighed: ");
@@ -234,18 +283,32 @@ public class UI {
     }
 
     private void showTrainingResultsForMember() {
-        var temp = club.getTop5TrainingResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
+        Member member = askForMember();
+        if (member == null) return;
+
+        List<TrainingResult> results = club.getTop5TrainingResultForMember(member.getMemberId());
         IO.println("-------------------TOP 5 BEDSTE TRÆNINGSRESULTATER----------------");
-        for (int i = 0; i < temp.size(); i++) {
-            IO.println(temp.get(i));
+        if (results.isEmpty()) {
+            IO.println("Ingen træningsresultater registreret endnu.");
+        }
+        for (TrainingResult r : results) {
+            IO.println(r);
+            IO.println();
         }
     }
 
-    private void showCompetitionResultsForMember(){
-        var temp = club.getTop5CompetitionResultForMember(Integer.parseInt(IO.readln("Hvad er dit medlemsid: ")));
+    private void showCompetitionResultsForMember() {
+        Member member = askForMember();
+        if (member == null) return;
+
+        List<CompetitionResult> results = club.getTop5CompetitionResultForMember(member.getMemberId());
         IO.println("-------------------TOP 5 BEDSTE STÆVNERESULTATER----------------");
-        for (int i = 0; i < temp.size(); i++) {
-            IO.println(temp.get(i));
+        if (results.isEmpty()) {
+            IO.println("Ingen stævneresultater registreret endnu.");
+        }
+        for (CompetitionResult r : results) {
+            IO.println(r);
+            IO.println();
         }
     }
 
@@ -297,29 +360,9 @@ public class UI {
         String name = readString("Indtast navn: ");
         String address = readString("Indtast adresse: ");
 
-        String phoneNumber = "";
-        while (phoneNumber.isEmpty()) {
-
-            String phoneNumberAsk = IO.readln("Indtast telefonnummer: ").trim();
-            if (phoneNumberAsk.matches("^\\d{8}$")) {
-                phoneNumber = phoneNumberAsk;
-            } else {
-                IO.println("Ugyldigt telefonnummer. Prøv igen med otte cifre");
-            }
-        }
-
-        String email = "";
-        while (email.isEmpty()) {
-
-            String emailAsk = IO.readln("Indtast email: ").trim();
-            if (emailAsk.matches("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$")) {
-                email = emailAsk;
-            } else {
-                IO.println("Ugyldig email. Prøv igen med f.eks. navn@mail.dk");
-            }
-
-        }
-        LocalDate birthday = readDate("Indtast fødselsdato (yyyy-mm-dd): ");
+        String phoneNumber = readPhoneNumber();
+        String email = readEmail();
+        LocalDate birthday = readBirthday();
 
         Member member = new Member(memberId, name, address, phoneNumber, email, birthday);
         club.addMember(member);
@@ -327,8 +370,7 @@ public class UI {
         MemberShip memberShip = chooseMemberShip(memberId);
         club.addMembership(memberId, memberShip);
 
-        MemberFee memberFee = new MemberFee(member);
-        club.addMemberFee(memberFee);
+        club.addMemberFee(createFee(member, memberShip));
 
         IO.println();
         IO.println("Medlem registreret.");
@@ -364,7 +406,7 @@ public class UI {
             IO.println("2. Ændre email");
             IO.println("3. Ændre adresse");
             IO.println("4. Ændre telefonnummer");
-            IO.println("5. Opret medlemsskab for ny sæson");
+            IO.println("5. Opret eller skift medlemskab for denne sæson");
             IO.println("0. Gå tilbage");
 
             int editWhat = readInt("\nHvad vil du gerne ændre? ");
@@ -372,11 +414,32 @@ public class UI {
 
             switch (editWhat) {
                 case 1 -> member.setName(readString("Indtast nyt navn: ").trim());
-                case 2 -> member.setEmail(IO.readln("Indtast ny email: ").trim());
+                case 2 -> member.setEmail(readEmail());
                 case 3 -> member.setAddress(readString("Indtast ny adresse: ").trim());
-                case 4 -> member.setPhoneNumber(IO.readln("Indtast nyt telefonnummer: ").trim());
-                case 5 -> {MemberShip memberShip = chooseMemberShip(member.getMemberId());
-                    club.addMembership(member.getMemberId(), memberShip);
+                case 4 -> member.setPhoneNumber(readPhoneNumber());
+                case 5 -> {
+                    MemberShip current = member.getCurrentMemberShip();
+                    MemberShip chosen = chooseMemberShip(member.getMemberId());
+
+                    if (current == null) {
+                        club.addMembership(member.getMemberId(), chosen);
+                        club.addMemberFee(createFee(member, chosen));
+                    } else {
+                        // Change the existing membership in place
+                        if (chosen.isActive()) {
+                            current.setActive(chosen.getSwimmerType());
+                        } else {
+                            current.setPassive();
+                        }
+                        club.refreshTeam(member);
+
+                        // Unpaid fee is recalculated; a paid fee stays as it was
+                        if (club.removeUnpaidFee(current)) {
+                            club.addMemberFee(createFee(member, current));
+                        } else {
+                            IO.println("Kontingentet er allerede betalt og er derfor uændret.");
+                        }
+                    }
                 }
                 case 0 -> {
                     editIsRunning = false;
@@ -393,7 +456,7 @@ public class UI {
 
                 String moreChanges = readString("Ønsker du at ændre andre oplysninger? (ja/nej): ").trim();
 
-                if (moreChanges.equals("nej")) {
+                if (moreChanges.equalsIgnoreCase("nej")) {
                     editIsRunning = false;
                 }
             }
@@ -441,16 +504,15 @@ public class UI {
     }
 
     private void printMemberShipHistory() {
-
         int memberId = readInt("Indtast medlemsnummer: ");
+        Member member = club.findMemberByMemberId(memberId);
 
-        List<MemberShip> history = club.getMemberShips();
-
-        if (history == null) {
+        if (member == null) {
             IO.println("Medlemmet blev ikke fundet.");
             return;
         }
 
+        List<MemberShip> history = member.getMemberShips();
         if (history.isEmpty()) {
             IO.println("Ingen medlemskabshistorik registreret.");
             return;
@@ -465,18 +527,6 @@ public class UI {
             IO.println("Medlemmet var " + statusText + " i " + ms.getSeasonYear());
         }
     }
-
-//    private void addMemberShipToMember() { brug i vælg nyt medlemsskab
-//        int memberId = readInt("Indtast medlemsnummer: ");
-//        MemberShip memberShip = chooseMemberShip(memberId);
-//
-//        try {
-//            club.addMembership(memberId, memberShip);
-//            IO.println("Medlemskab tilføjet.");
-//        } catch (IllegalArgumentException e) {
-//            IO.println("Medlemmet har allerede et medlemskab for denne sæsson.");
-//        }
-//    }
 
     private void chooseSwimmerType(MemberShip memberShip) {
         while (memberShip.getSwimmerType() == SwimmerType.NONE) {
