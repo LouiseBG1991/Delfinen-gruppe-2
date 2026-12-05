@@ -72,11 +72,11 @@ public class CsvMapper {
         return new TrainingResult(member, discipline, finishTime, date);
     }
 
-    public String trainingResultsToCsv(TrainingResult r) {
-        return r.getMember().getMemberId() + delimiter
-                + r.getDiscipline() + delimiter
-                + r.getFinishTime() + delimiter
-                + r.getDate();
+    public String trainingResultsToCsv(TrainingResult trainingResult) {
+        return trainingResult.getMember().getMemberId() + delimiter
+                + trainingResult.getDiscipline() + delimiter
+                + trainingResult.getFinishTime() + delimiter
+                + trainingResult.getDate();
     }
 
     // Memberships

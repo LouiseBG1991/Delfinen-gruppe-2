@@ -8,7 +8,6 @@ public class MemberShip {
     private int memberId;
 
 
-    //Opretter et medlemskab uden valgt status endnu (NONE)
     public MemberShip(int memberId, int seasonYear) {
         this.seasonYear = seasonYear;
         this.memberId = memberId;

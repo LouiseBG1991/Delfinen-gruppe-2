@@ -29,7 +29,6 @@ public class Administration {
         return false;
     }
 
-    //if member is changing membership, removes unpaid fee
     public boolean removeUnpaidFee(MemberShip memberShip) {
         for (int index = 0; index < memberFees.size(); index++) {
             MemberFee fee = memberFees.get(index);
@@ -61,7 +60,6 @@ public class Administration {
         return totalRevenue;
     }
 
-    // Members whose fee is unpaid AND past its due date (each member listed once)
     public List<Member> showMembersWithOutstandingPayment() {
         List<Member> outstanding = new ArrayList<>();
         for (MemberFee memberFee : memberFees) {
