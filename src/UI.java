@@ -325,8 +325,10 @@ public class UI {
         club.addMember(member);
 
         MemberShip memberShip = chooseMemberShip(memberId);
-
         club.addMembership(memberId, memberShip);
+
+        MemberFee memberFee = new MemberFee(member);
+        club.addMemberFee(memberFee);
 
         IO.println();
         IO.println("Medlem registreret.");
