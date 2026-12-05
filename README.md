@@ -11,6 +11,8 @@ Eksempeldata:
 members.csv
 trainingResults.csv
 competitionResults.csv
+memberships.csv
+memberfees.csv
 
 scr/
 test/
