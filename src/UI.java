@@ -102,7 +102,6 @@ public class UI {
         }
     }
 
-    // New fee: not paid, due in 8 days
     private MemberFee createFee(Member member, MemberShip memberShip) {
         return new MemberFee(member, memberShip, PaymentResult.NOT_PAID,
                 MemberFee.calculateFeeByMemberShip(member, memberShip), LocalDate.now().plusDays(8));

@@ -36,7 +36,7 @@ public class Team {
             return;
         }
         if (isOnTeam(member)) {
-            return; // no duplicates
+            return;
         }
         if (member.isJunior()) {
             juniors.add(member);

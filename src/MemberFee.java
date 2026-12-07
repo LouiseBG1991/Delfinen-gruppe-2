@@ -2,7 +2,7 @@ import java.time.LocalDate;
 
 public class MemberFee {
     private final Member member;
-    private final MemberShip memberShip; // the membership (season) the fee belongs to
+    private final MemberShip memberShip;
     private PaymentResult paymentResult;
     private final double amount;
     private final LocalDate dueDate;
