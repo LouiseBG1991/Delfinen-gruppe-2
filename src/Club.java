@@ -52,7 +52,7 @@ public class Club {
     }
 
     public void addMemberFee(MemberFee memberFee) {
-        administration.addMemberFee(memberFee);
+            administration.addMemberFee(memberFee);
     }
 
 
@@ -83,8 +83,7 @@ public class Club {
             throw new IllegalArgumentException();
         }
         member.addMemberShip(memberShip);
-        MemberFee memberfee = new MemberFee(member);
-        administration.addMemberFee(memberfee);
+
         team.addMemberToTeam(member);
     }
 
@@ -110,17 +109,6 @@ public class Club {
     public List<TrainingResult> getTop5(Discipline discipline) {
         return trainerAdministration.getTop5(discipline);
     }
-
-    //OBS: Skal lige kigges igennem
-
-    // Bedste tid i hver disciplin for junior og senior
-//    public List<TrainingResult> getBestJuniorResultInEachDiscipline(){
-//        return trainerAdministration.getBestJuniorResultInEachDiscipline();
-//    }
-//
-//    public List<TrainingResult> getBestSeniorResultInEachDiscipline(){
-//        return trainerAdministration.getBestSeniorResultInEachDiscipline();
-//    }
 
     // Personlig top 5 for et specifikt medlem
     public List<TrainingResult> getTop5TrainingResultForMember(int memberId){
