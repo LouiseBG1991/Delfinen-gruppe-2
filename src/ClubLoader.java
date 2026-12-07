@@ -1,5 +1,4 @@
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,8 +19,12 @@ public class ClubLoader {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.isBlank()) continue;
-                Member member = csvMapper.memberFromCsv(line);
-                members.add(member);
+                try {
+                    Member member = csvMapper.memberFromCsv(line);
+                    members.add(member);
+                } catch (Exception e) {
+                    IO.println("Springer ugyldig linje over i " + filename + ": " + line);
+                }
             }
         }
         return members;
@@ -35,8 +38,12 @@ public class ClubLoader {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.isBlank()) continue;
-                CompetitionResult competitionResult = csvMapper.competitionResultFromCsv(line);
-                competitionResults.add(competitionResult);
+                try {
+                    CompetitionResult competitionResult = csvMapper.competitionResultFromCsv(line);
+                    competitionResults.add(competitionResult);
+                } catch (Exception e) {
+                    IO.println("Springer ugyldig linje over i " + filename + ": " + line);
+                }
             }
         }
         return competitionResults;
@@ -50,8 +57,12 @@ public class ClubLoader {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.isBlank()) continue;
-                TrainingResult trainingResult = csvMapper.trainingResultsFromCsv(line);
-                trainingResults.add(trainingResult);
+                try {
+                    TrainingResult trainingResult = csvMapper.trainingResultsFromCsv(line);
+                    trainingResults.add(trainingResult);
+                } catch (Exception e) {
+                    IO.println("Springer ugyldig linje over i " + filename + ": " + line);
+                }
             }
         }
         return trainingResults;
@@ -65,8 +76,12 @@ public class ClubLoader {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.isBlank()) continue;
-                MemberShip memberShip = csvMapper.memberShipFromCsv(line);
-                memberShips.add(memberShip);
+                try {
+                    MemberShip memberShip = csvMapper.memberShipFromCsv(line);
+                    memberShips.add(memberShip);
+                } catch (Exception e) {
+                    IO.println("Springer ugyldig linje over i " + filename + ": " + line);
+                }
             }
         }
         return memberShips;
@@ -79,12 +94,15 @@ public class ClubLoader {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.isBlank()) continue;
-                MemberFee memberFee = csvMapper.memberFeeFromCsv(line);
-                memberFees.add(memberFee);
+                try {
+                    MemberFee memberFee = csvMapper.memberFeeFromCsv(line);
+                    memberFees.add(memberFee);
+                } catch (Exception e) {
+                    IO.println("Springer ugyldig linje over i " + filename + ": " + line);
+                }
             }
         }
         return memberFees;
-
     }
 
 }

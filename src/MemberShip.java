@@ -8,8 +8,7 @@ public class MemberShip {
     private int memberId;
 
 
-    //Opretter et medlemskab uden valgt status endnu (NONE)
-    public MemberShip(int memberId, int seasonYear){
+    public MemberShip(int memberId, int seasonYear) {
         this.seasonYear = seasonYear;
         this.memberId = memberId;
         this.status = MemberShipStatus.NONE;
@@ -17,7 +16,8 @@ public class MemberShip {
     }
 
     //Opretter et aktivt medlemskab
-    public MemberShip(SwimmerType swimmerType) {
+    public MemberShip(int memberId, SwimmerType swimmerType) {
+        this.memberId = memberId;
         this.seasonYear = LocalDate.now().getYear();
         setActive(swimmerType);
     }
@@ -54,8 +54,7 @@ public class MemberShip {
     }
 
 
-
-    public void setActive(SwimmerType swimmerType){
+    public void setActive(SwimmerType swimmerType) {
         if (swimmerType == null || swimmerType == SwimmerType.NONE) {
             throw new IllegalArgumentException();
         }
@@ -69,8 +68,13 @@ public class MemberShip {
     }
 
     //Getters
-    public MemberShipStatus getStatus() {return status;}
-    public SwimmerType getSwimmerType() {return swimmerType;}
+    public MemberShipStatus getStatus() {
+        return status;
+    }
+
+    public SwimmerType getSwimmerType() {
+        return swimmerType;
+    }
 
     public boolean isActive() {
         return this.status == MemberShipStatus.ACTIVE;
@@ -78,15 +82,16 @@ public class MemberShip {
 
 
     // Aldersberegning
-    public int calculateAge(LocalDate birthday){
+    public int calculateAge(LocalDate birthday) {
         return Period.between(birthday, LocalDate.now()).getYears();
     }
 
     public boolean isJunior(LocalDate birthday) {
         return calculateAge(birthday) < 18;
     }
+
     public boolean isSenior(LocalDate birthday) {
-        return calculateAge(birthday) > 18;
+        return !isJunior(birthday);
     }
 
 }
