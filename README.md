@@ -17,3 +17,5 @@ memberfees.csv
 scr/
 test/
 
+Start programmet ved at downloade projekt filen, så gå til Edit configuration, opret ny og angiv /files/ som working directory.
+
