@@ -1,145 +1,146 @@
-//import org.junit.jupiter.api.BeforeEach;
-//import org.junit.jupiter.api.Test;
-//
-//import java.time.LocalDate;
-//import java.util.List;
-//import java.util.TreeMap;
-//
-//import static org.junit.jupiter.api.Assertions.*;
-//
-//class TrainerAdministrationTest {
-//
-//    private Team team;
-//    private TrainerAdministration admin;
-//    private Member senior1;
-//    private Member senior2;
-//    private Member junior1;
-//    private Member junior2;
-//
-//    @BeforeEach
-//    void setup(){
-//        team = new Team();
-//        admin = new TrainerAdministration(team);
-//
-//        MemberShip activeComp = new MemberShip(SwimmerType.COMPETITIVE);
-//
-//        senior1 = new Member(1, "", "", "", "", LocalDate.now().minusYears(20), activeComp);
-//        senior2 = new Member(2, "", "", "", "", LocalDate.now().minusYears(25), activeComp);
-//        junior1 = new Member(3, "", "", "", "", LocalDate.now().minusYears(16), activeComp);
-//        junior2 = new Member(4, "", "", "", "", LocalDate.now().minusYears(15), activeComp);
-//
-//
-//        team.addMemberToTeam(senior1);
-//        team.addMemberToTeam(senior2);
-//        team.addMemberToTeam(junior1);
-//        team.addMemberToTeam(junior2);
-//    }
-//
-//    @Test
-//    void getBestSeniorResultInEachDisciplineTest(){
-//        // Arrange
-//        TrainingResult slowSeniorCrawl = new TrainingResult(senior1, Discipline.Crawl, 60.5, LocalDate.now());
-//        TrainingResult fastSeniorCrawl = new TrainingResult(senior2, Discipline.Crawl, 55.2, LocalDate.now());
-//        TrainingResult fasterJuniorCrawl = new TrainingResult(junior1, Discipline.Crawl, 50.0, LocalDate.now());
-//        TrainingResult seniorButterfly = new TrainingResult(senior1, Discipline.Butterfly, 70.2, LocalDate.now());
-//
-//        admin.addTrainingResults(slowSeniorCrawl);
-//        admin.addTrainingResults(fastSeniorCrawl);
-//        admin.addTrainingResults(fasterJuniorCrawl);
-//        admin.addTrainingResults(seniorButterfly);
-//
-//        // Act
-//        List<TrainingResult> bestSeniorResults = admin.getBestSeniorResultInEachDiscipline();
-//
-//        // Assert
-//        assertEquals(2, bestSeniorResults.size()); //Kun resultater i 2 discipliner for senior
-//        assertTrue(bestSeniorResults.contains(fastSeniorCrawl)); // vælge den hurtigste senior i Crawl
-//        assertTrue(bestSeniorResults.contains(seniorButterfly)); // vælger senior-resultatet i Butterfly
-//        assertFalse(bestSeniorResults.contains(fasterJuniorCrawl)); // Junior-Resultater må ikke komme med i senior-listen = false
-//
-//    }
-//
-//    @Test
-//    void getBestJuniorResultInEachDisciplineTest(){
-//        // Arrange
-//        TrainingResult slowJuniorCrawl = new TrainingResult(junior1, Discipline.Crawl, 60.5, LocalDate.now());
-//        TrainingResult fastJuniorCrawl = new TrainingResult(junior2, Discipline.Crawl, 55.2, LocalDate.now());
-//        TrainingResult fasterSeniorCrawl = new TrainingResult(senior1, Discipline.Crawl, 50.0, LocalDate.now());
-//        TrainingResult juniorRygcrawl = new TrainingResult(junior1, Discipline.Rygcrawl, 70.2, LocalDate.now());
-//
-//
-//        admin.addTrainingResults(slowJuniorCrawl);
-//        admin.addTrainingResults(fastJuniorCrawl);
-//        admin.addTrainingResults(fasterSeniorCrawl);
-//        admin.addTrainingResults(juniorRygcrawl);
-//
-//        // Act
-//        List<TrainingResult> bestJuniorResults = admin.getBestJuniorResultInEachDiscipline();
-//
-//        // Assert
-//        assertEquals(2, bestJuniorResults.size());
-//        assertTrue(bestJuniorResults.contains(fastJuniorCrawl));
-//        assertTrue(bestJuniorResults.contains(juniorRygcrawl));
-//        assertFalse(bestJuniorResults.contains(fasterSeniorCrawl));
-//    }
-//
-//    @Test
-//    void getBestResultWhenNoResultsExistTest(){
-//        List<TrainingResult> seniorResults = admin.getBestSeniorResultInEachDiscipline();
-//        assertTrue(seniorResults.isEmpty()); //Ingen resultater = true
-//
-//        List<TrainingResult> juniorResults = admin.getBestJuniorResultInEachDiscipline();
-//        assertTrue(juniorResults.isEmpty());
-//    }
-//
-//
-//    @Test
-//    void getBestCompetitionResultInEachDisciplineTest(){
-//        // Arrange
-//        CompetitionResult slowSeniorCrawl = new CompetitionResult(senior1, Discipline.Crawl, 59.0,LocalDate.now(), "", 3,"");
-//        CompetitionResult fastSeniorCrawl = new CompetitionResult(senior2, Discipline.Crawl, 53.5,LocalDate.now(), "", 1,"");
-//        CompetitionResult fasterJuniorCrawl = new CompetitionResult(junior1, Discipline.Crawl, 59.0,LocalDate.now(), "", 1,""); //Er med for at bevise at den kun tager getSeniors
-//
-//        admin.addCompetitionResults(slowSeniorCrawl);
-//        admin.addCompetitionResults(fastSeniorCrawl);
-//        admin.addCompetitionResults(fasterJuniorCrawl);
-//
-//        // Act
-//        List<CompetitionResult> bestSeniorComp = admin.getBestCompetitionResultInEachDiscipline(team.getSeniors());
-//
-//        // Assert
-//        assertEquals(1, bestSeniorComp.size()); // listen skal kun indeholde et resultat
-//        assertEquals(fastSeniorCrawl, bestSeniorComp.get(0)); // indeks 0 er det bedste rekordtid (altså fastSenior 53,5 sek)
-//    }
-//
-//    @Test
-//    void getTop5InEachDisciplineLimitsTo5AndSortsFastestFirstTest(){
-//        // Arrange
-//        TrainingResult t1 = new TrainingResult(senior1, Discipline.Crawl, 60.0, LocalDate.now());
-//        TrainingResult t2 = new TrainingResult(senior2, Discipline.Crawl, 52.0, LocalDate.now());
-//        TrainingResult t3 = new TrainingResult(junior1, Discipline.Crawl, 58.0, LocalDate.now());
-//        TrainingResult t4 = new TrainingResult(junior2, Discipline.Crawl, 50.0, LocalDate.now());
-//        TrainingResult t5 = new TrainingResult(senior1, Discipline.Crawl, 55.0, LocalDate.now());
-//        TrainingResult slowestCrawlT6 = new TrainingResult(senior2, Discipline.Crawl, 100, LocalDate.now());
-//        TrainingResult butterFly = new TrainingResult(senior1, Discipline.Butterfly, 45.0, LocalDate.now());
-//
-//        admin.addTrainingResults(t1);
-//        admin.addTrainingResults(t2);
-//        admin.addTrainingResults(t3);
-//        admin.addTrainingResults(t4);
-//        admin.addTrainingResults(t5);
-//        admin.addTrainingResults(slowestCrawlT6);
-//        admin.addTrainingResults(butterFly);
-//
-//        // Act
-//        List<TrainingResult> top5Crawl = admin.getTop5(Discipline.Crawl);
-//
-//        // Assert
-//        assertEquals(5, top5Crawl.size());
-//        assertEquals(t4,top5Crawl.get(0)); //Den hurtigste rekordtid i Crawl disciplin
-//        assertEquals(t1, top5Crawl.get(4));
-//        assertFalse(top5Crawl.contains(slowestCrawlT6)); //6. plads - skåret fra af .limit(5)
-//        assertFalse(top5Crawl.contains(butterFly)); // Butterfly discipline er ikke med i Crawl-listen
-//    }
-//
-//}
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import java.time.LocalDate;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
+
+class TrainerAdministrationTest {
+
+    private TrainerAdministration admin;
+    private Member member1;
+    private Member member2;
+    private Member member3;
+
+    @BeforeEach
+    void setup() {
+        admin = new TrainerAdministration(new Team());
+
+        member1 = new Member(1, "Anders", "dksdk", "67676767", "mail@mail.com", LocalDate.now().minusYears(20));
+        member2 = new Member(2, "Noah", "dksdk", "67676767", "mail@mail.com", LocalDate.now().minusYears(25));
+        member3 = new Member(3, "Isaac", "dksdk", "67676767", "mail@mail.com", LocalDate.now().minusYears(16));
+    }
+
+    @Test
+    void addTrainingResultsTets() {
+        TrainingResult trainingResult = new TrainingResult(member1, Discipline.Crawl, 60.0, LocalDate.now());
+
+        admin.addTrainingResults(trainingResult);
+
+        assertEquals(1, admin.getTrainingResults().size());
+        assertTrue(admin.getTrainingResults().contains(trainingResult));
+    }
+
+    @Test
+    void addCompetitionResultsTest() {
+
+        CompetitionResult competitionResult = new CompetitionResult(member1, Discipline.Crawl, 60.0, LocalDate.now(),"Test",1,"Test");
+
+        admin.addCompetitionResults(competitionResult);
+
+        assertEquals(1, admin.getCompetitionResults().size());
+        assertTrue(admin.getCompetitionResults().contains(competitionResult));
+    }
+
+    @Test
+    void bestCompetitionResultTest() {
+        CompetitionResult competitionResult1 = new CompetitionResult(member1, Discipline.Crawl, 55.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult competitionResult2 = new CompetitionResult(member1, Discipline.Crawl, 60.0, LocalDate.now(),"Test",2,"Test");
+        admin.addCompetitionResults(competitionResult1);
+        admin.addCompetitionResults(competitionResult2);
+
+        List<CompetitionResult> best = admin.getBestCompetitionResultInEachDiscipline(List.of(member1, member2));
+
+        assertEquals(1, best.size());
+        assertEquals(competitionResult1, best.get(0));
+    }
+
+    @Test
+    void bestCompetitionResultEmptyTest() {
+        assertTrue(admin.getBestCompetitionResultInEachDiscipline(List.of(member1)).isEmpty());
+    }
+
+    @Test
+    void bestCompetitionResultIsEmptyTest() {
+        CompetitionResult competitionResult = new CompetitionResult(member1, Discipline.Crawl, 59.0, LocalDate.now(),"Test",1,"Test");
+
+        admin.addCompetitionResults(competitionResult);
+
+        assertTrue(admin.getBestCompetitionResultInEachDiscipline(List.of()).isEmpty());
+    }
+
+
+    @Test
+    void getTop5ReturnsAllWhenFewerThanFive() {
+        TrainingResult trainingResult = new TrainingResult(member2, Discipline.Crawl, 55.0, LocalDate.now());
+
+        TrainingResult trainingResult1 = new TrainingResult(member1, Discipline.Crawl, 60.0,LocalDate.now());
+        admin.addTrainingResults(trainingResult1);
+        admin.addTrainingResults(trainingResult);
+        List<TrainingResult> top5List = List.of(trainingResult, trainingResult1);
+        assertEquals(top5List, admin.getTop5(Discipline.Crawl));
+    }
+
+    @Test
+    void getTop5IsEmptyWhenNoResultsInDiscipline() {
+        TrainingResult trainingResult = new TrainingResult(member1, Discipline.Crawl, 60.0, LocalDate.now());
+        admin.addTrainingResults(trainingResult);
+
+        assertTrue(admin.getTop5(Discipline.Butterfly).isEmpty());
+    }
+
+    @Test
+    void top5CompetitionForMemberOnlyIncludesThatMemberSortedAndLimited() {
+        CompetitionResult competitionResult1 = new CompetitionResult(member1, Discipline.Crawl, 60.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult competitionResult2 = new CompetitionResult(member1, Discipline.Rygcrawl, 55.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult competitionResult3 = new CompetitionResult(member1, Discipline.Butterfly, 58.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult competitionResult4 = new CompetitionResult(member1, Discipline.Crawl, 52.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult competitionResult5 = new CompetitionResult(member1, Discipline.Brystsvømning, 57.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult competitionResult6 = new CompetitionResult(member1, Discipline.Crawl, 99.0, LocalDate.now(),"Test",1,"Test");
+        CompetitionResult other = new CompetitionResult(member2, Discipline.Crawl, 40.0, LocalDate.now(),"Test",1,"Test");
+        List<CompetitionResult> competitionResultList = List.of(competitionResult1, competitionResult2, competitionResult3, competitionResult4, competitionResult5, competitionResult6, other);
+
+        for (CompetitionResult competitionResult :competitionResultList ) {
+            admin.addCompetitionResults(competitionResult);
+        }
+
+        List<CompetitionResult> top5 = admin.getTop5CompetitionForMember(member1.getMemberId());
+        List<CompetitionResult> equalsList = List.of(competitionResult4, competitionResult2, competitionResult5, competitionResult3, competitionResult1);
+        assertEquals(equalsList, top5);
+
+        assertFalse(top5.contains(competitionResult6));
+        assertFalse(top5.contains(other));
+    }
+
+    @Test
+    void top5TrainingForMemberOnlyIncludesThatMemberSortedAndLimited() {
+        TrainingResult trainingResult = new TrainingResult(member1, Discipline.Crawl, 60.0, LocalDate.now());
+        TrainingResult trainingResult1 = new TrainingResult(member1, Discipline.Rygcrawl, 55.0, LocalDate.now());
+        TrainingResult trainingResult2 = new TrainingResult(member1, Discipline.Butterfly, 58.0, LocalDate.now());
+        TrainingResult trainingResult3 = new TrainingResult(member1, Discipline.Crawl, 52.0, LocalDate.now());
+        TrainingResult trainingResult4 = new TrainingResult(member1, Discipline.Brystsvømning, 57.0, LocalDate.now());
+        TrainingResult trainingResult5 = new TrainingResult(member1, Discipline.Crawl, 99.0, LocalDate.now());
+        TrainingResult other = new TrainingResult(member2, Discipline.Crawl, 40.0, LocalDate.now());
+
+
+        List<TrainingResult> triningresultList = List.of(trainingResult, trainingResult1, trainingResult2, trainingResult3, trainingResult4, trainingResult5, other);
+        for (TrainingResult trainingResult6 : triningresultList) {
+            admin.addTrainingResults(trainingResult6);
+        }
+
+        List<TrainingResult> top5 = admin.getTop5TrainingResultForMember(member1.getMemberId());
+        List <TrainingResult> knownTop5 = List.of(trainingResult3, trainingResult1, trainingResult4, trainingResult2, trainingResult);
+
+
+        assertEquals(knownTop5, top5);
+        assertFalse(top5.contains(trainingResult5));
+        assertFalse(top5.contains(other));
+    }
+
+    @Test
+    void top5TrainingForMemberIsEmptyForUnknownId() {
+        TrainingResult trainingResult = new TrainingResult(member1, Discipline.Crawl, 60.0, LocalDate.now());
+        admin.addTrainingResults(trainingResult);
+
+        assertTrue(admin.getTop5TrainingResultForMember(999).isEmpty());
+    }
+}
